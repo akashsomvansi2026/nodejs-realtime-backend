@@ -1,0 +1,151 @@
+import "dotenv/config";
+
+import express from "express";
+import helmet from "helmet";
+import swaggerUi from "swagger-ui-express";
+import chatRoutes from "./routes/chat.routes.js";
+import { pool } from "./config/database.js";
+
+import {
+    generateSwagger
+} from "./config/swagger.config.js";
+
+import {
+    registerRoute
+} from "./utils/registerRoute.js";
+
+import authRoutes from "./routes/auth.routes.js";
+import userRoutes from "./routes/user.routes.js";
+
+import {
+    apiLimiter
+} from "./middlewares/rateLimit.middleware.js";
+
+import {
+    notFound
+} from "./middlewares/notFound.middleware.js";
+
+import {
+    errorHandler
+} from "./middlewares/error.middleware.js";
+
+const app = express();
+
+app.disable("x-powered-by");
+
+// Swagger
+if (process.env.SWAGGER_ENABLED === "true") {
+
+    app.get("/swagger.json", helmet(), (req, res) => {
+
+        res.set("Cache-Control", "no-store");
+
+        res.json(generateSwagger());
+    });
+
+    app.use(
+
+        "/swagger",
+
+        helmet({
+            contentSecurityPolicy: {
+                directives: {
+                    "script-src": ["'self'"],
+                    "style-src": [
+                        "'self'",
+                        "'unsafe-inline'"
+                    ],
+                    "upgrade-insecure-requests": null
+                }
+            }
+        }),
+
+        swaggerUi.serve,
+
+        swaggerUi.setup(null, {
+
+            customSiteTitle: "Backend API Documentation",
+
+            swaggerOptions: {
+
+                url: "/swagger.json",
+
+                persistAuthorization: false,
+
+                displayRequestDuration: true,
+
+                docExpansion: "none",
+
+                filter: true,
+
+                validatorUrl: null
+            }
+        })
+    );
+}
+
+app.use(helmet());
+
+app.use("/api", apiLimiter);
+
+app.use(express.json({
+    limit: "100kb"
+}));
+
+// Root API
+registerRoute(app, {
+
+    method: "get",
+    basePath: "",
+    path: "/",
+    tag: "Health",
+    summary: "Backend status",
+
+    handler: (req, res) => {
+
+        res.json({
+            success: true,
+            message: "Backend API is running"
+        });
+    }
+});
+
+// Health API
+registerRoute(app, {
+
+    method: "get",
+    basePath: "",
+    path: "/api/v1/health",
+    tag: "Health",
+    summary: "Database health check",
+
+    handler: async (req, res) => {
+
+        try {
+
+            await pool.query("SELECT 1");
+
+            res.json({
+                success: true,
+                database: "Connected"
+            });
+
+        } catch {
+
+            res.status(503).json({
+                success: false,
+                message: "Database unavailable"
+            });
+        }
+    }
+});
+
+app.use("/api/v1/auth", authRoutes);
+
+app.use("/api/v1/users", userRoutes);
+app.use("/api/v1/chat", chatRoutes);
+app.use(notFound);
+
+app.use(errorHandler);
+
+export default app;
