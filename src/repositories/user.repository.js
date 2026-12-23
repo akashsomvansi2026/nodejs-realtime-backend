@@ -1,5 +1,7 @@
 import { pool } from "../config/database.js";
-
+import {
+    normalizePhone
+} from "../utils/phone.js";
 const PUBLIC_COLUMNS = `
     id,
     name,
@@ -29,10 +31,17 @@ export const createUser = async (
             role,
             is_active
         )
+
         VALUES ($1, $2, $3, $4, 'user', TRUE)
+
         RETURNING ${PUBLIC_COLUMNS}`,
 
-        [name, email, phone, passwordHash]
+        [
+            name,
+            email,
+            normalizePhone(phone),
+            passwordHash
+        ]
     );
 
     return result.rows[0];
@@ -67,6 +76,7 @@ export const getUserById = async (id) => {
 };
 
 // Update user
+
 export const updateUser = async (
     id,
     name,
@@ -77,14 +87,22 @@ export const updateUser = async (
     const result = await pool.query(
 
         `UPDATE public.users
+
          SET name = $1,
              email = $2,
              phone = $3,
              updated_at = NOW()
+
          WHERE id = $4
+
          RETURNING ${PUBLIC_COLUMNS}`,
 
-        [name, email, phone, id]
+        [
+            name,
+            email,
+            normalizePhone(phone),
+            id
+        ]
     );
 
     return result.rows[0];

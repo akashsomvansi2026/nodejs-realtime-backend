@@ -8,6 +8,9 @@ import * as chatRepository
 import {
     findUserById
 } from "../repositories/auth.repository.js";
+import {
+    assertCanChat
+} from "./contact.service.js";
 
 const formatMessage = (row, receiverId) => ({
 
@@ -48,6 +51,14 @@ export const sendMessage = async (
 
         await client.query("BEGIN");
 
+        // NEW: Contact and block authorization
+        await assertCanChat(
+            senderId,
+            receiverId,
+            client
+        );
+
+        // Existing receiver validation
         const receiver = await findUserById(
             receiverId,
             client
@@ -61,6 +72,7 @@ export const sendMessage = async (
             );
         }
 
+        // Existing conversation management
         const conversation =
             await chatRepository.findOrCreateConversation(
                 senderId,
@@ -68,6 +80,7 @@ export const sendMessage = async (
                 client
             );
 
+        // Existing database persistence
         let savedMessage =
             await chatRepository.createMessage(
                 {
@@ -81,6 +94,7 @@ export const sendMessage = async (
 
         const isDuplicate = !savedMessage;
 
+        // Existing duplicate prevention
         if (isDuplicate) {
 
             savedMessage =
@@ -92,7 +106,8 @@ export const sendMessage = async (
 
             if (
                 !savedMessage ||
-                savedMessage.conversation_id !== conversation.id ||
+                savedMessage.conversation_id !==
+                    conversation.id ||
                 savedMessage.message !== message
             ) {
 
@@ -126,7 +141,6 @@ export const sendMessage = async (
         client.release();
     }
 };
-
 export const getConversations = async (
     userId,
     page,

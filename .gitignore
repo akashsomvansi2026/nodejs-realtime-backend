@@ -1,33 +1,6 @@
-# Dependencies
 node_modules/
-
-# Environment variables
 .env
-.env.*
-!.env.example
-
-# Logs
 logs/
 *.log
-npm-debug.log*
-
-# Build and coverage
 dist/
-build/
 coverage/
-
-# IDE
-.vscode/
-.idea/
-
-# Operating system
-.DS_Store
-Thumbs.db
-
-# Database backups
-*.dump
-*.backup
-
-# Temporary files
-tmp/
-temp/

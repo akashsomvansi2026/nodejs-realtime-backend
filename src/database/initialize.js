@@ -13,12 +13,17 @@ import {
 } from "./migrations/002_chat.js";
 
 import {
+    contactsMigration
+} from "./migrations/003_contacts.js";
+
+import {
     seedAdmin
 } from "./seeders/admin.seeder.js";
 
 const migrations = [
     authMigration,
-    chatMigration
+    chatMigration,
+    contactsMigration
 ];
 
 export const initializeDatabase = async () => {
@@ -46,7 +51,7 @@ export const initializeDatabase = async () => {
 
                 applied_at TIMESTAMPTZ NOT NULL
                     DEFAULT NOW()
-            );
+            )
         `);
 
         for (const migration of migrations) {
@@ -71,7 +76,8 @@ export const initializeDatabase = async () => {
 
             await client.query(
                 `INSERT INTO public.schema_migrations
-                 (version) VALUES ($1)`,
+                    (version)
+                 VALUES ($1)`,
                 [migration.version]
             );
 

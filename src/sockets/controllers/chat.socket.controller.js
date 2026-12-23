@@ -14,7 +14,9 @@ import {
     socketFailure
 } from "../utils/socketResponse.js";
 
-import { AppError } from "../../utils/AppError.js";
+import {
+    AppError
+} from "../../utils/AppError.js";
 
 export const sendMessage = async (
     io,
@@ -53,14 +55,15 @@ export const sendMessage = async (
             clientMessageId
         );
 
-        // Emit only newly created messages
         if (!data.isDuplicate) {
 
             emitMessage(io, data.message);
         }
 
         callback(
+
             socketSuccess(
+
                 data.isDuplicate
                     ? "Message already saved"
                     : "Message saved successfully",
@@ -74,9 +77,14 @@ export const sendMessage = async (
         if (error instanceof AppError) {
 
             return callback(
+
                 socketFailure(
+
                     error.message,
-                    "MESSAGE_REJECTED"
+
+                    error.code === "CONTACT_REQUIRED"
+                        ? "CONTACT_REQUIRED"
+                        : "MESSAGE_REJECTED"
                 )
             );
         }

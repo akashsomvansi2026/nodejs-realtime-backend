@@ -1,4 +1,7 @@
 import { z } from "zod";
+import {
+    optionalPhoneSchema
+} from "./contact.validator.js";
 
 const emailSchema = z.string()
     .trim()
@@ -14,12 +17,7 @@ export const registerSchema = z.object({
         .max(100),
 
     email: emailSchema,
-
-    phone: z.string()
-        .regex(/^\+?[0-9]{10,14}$/)
-        .nullable()
-        .optional(),
-
+    phone: optionalPhoneSchema,
     password: z.string()
         .min(8, "Minimum 8 characters required")
         .max(128)

@@ -1,5 +1,7 @@
 import { z } from "zod";
-
+import {
+    optionalPhoneSchema
+} from "./contact.validator.js";
 const userFields = {
 
     name: z.string()
@@ -13,10 +15,7 @@ const userFields = {
         .max(255)
         .toLowerCase(),
 
-    phone: z.string()
-        .regex(/^\+?[0-9]{10,14}$/)
-        .optional()
-        .nullable()
+    phone: optionalPhoneSchema
 };
 
 // Create user validation

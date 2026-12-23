@@ -23,7 +23,21 @@ export const errorHandler = (
     } else if (err.code === "23505") {
 
         statusCode = 409;
-        message = "Record already exists";
+        const conflictField = err.constraint || err.detail || "";
+
+        if (
+            conflictField.includes("email") ||
+            err.detail?.includes("(email)")
+        ) {
+            message = "An account already exists with this email";
+        } else if (
+            conflictField.includes("phone") ||
+            err.detail?.includes("(phone)")
+        ) {
+            message = "An account already exists with this phone number";
+        } else {
+            message = "An account already exists with this email or phone number";
+        }
 
     } else if (err.code === "23503") {
 

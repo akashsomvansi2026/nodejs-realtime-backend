@@ -2,7 +2,9 @@ import "dotenv/config";
 
 import { pool } from "../../config/database.js";
 import { hashPassword } from "../../utils/password.js";
-
+import {
+    normalizePhone
+} from "../../utils/phone.js";
 export const seedAdmin = async (db = pool) => {
 
     if (process.env.ADMIN_SEED_ENABLED !== "true") {
@@ -12,7 +14,9 @@ export const seedAdmin = async (db = pool) => {
     const name = process.env.ADMIN_NAME?.trim();
     const email = process.env.ADMIN_EMAIL?.trim().toLowerCase();
     const password = process.env.ADMIN_PASSWORD;
-    const phone = process.env.ADMIN_PHONE || null;
+   const phone = normalizePhone(
+    process.env.ADMIN_PHONE || null
+);
 
     // Validate configuration
     if (!name) {

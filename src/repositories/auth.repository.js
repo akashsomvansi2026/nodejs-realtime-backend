@@ -1,5 +1,7 @@
 import { pool } from "../config/database.js";
-
+import {
+    normalizePhone
+} from "../utils/phone.js";
 export const createUser = async ({
     name,
     email,
@@ -8,13 +10,27 @@ export const createUser = async ({
 }) => {
 
     const result = await pool.query(
-        `INSERT INTO public.users
-            (name, email, phone, password_hash)
-         VALUES ($1, $2, $3, $4)
-         RETURNING id, name, email, phone,
-                   role, is_active, created_at`,
 
-        [name, email, phone, passwordHash]
+        `INSERT INTO public.users
+            (
+                name,
+                email,
+                phone,
+                password_hash
+            )
+
+         VALUES ($1, $2, $3, $4)
+
+         RETURNING
+            id, name, email, phone,
+            role, is_active, created_at`,
+
+        [
+            name,
+            email,
+            normalizePhone(phone),
+            passwordHash
+        ]
     );
 
     return result.rows[0];
