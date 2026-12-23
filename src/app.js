@@ -145,9 +145,6 @@ app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1/users", userRoutes);
 app.use("/api/v1/chat", chatRoutes);
 
-
-app.use("/api/v1/chat", chatRoutes);
-
 app.use("/api/v1/contacts", contactRoutes);
 app.use(notFound);
 

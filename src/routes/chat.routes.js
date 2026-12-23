@@ -11,7 +11,8 @@ import * as chatController
 
 import {
     conversationIdSchema,
-    paginationSchema
+    paginationSchema,
+    readBodySchema
 } from "../validators/chat.validator.js";
 
 const router = Router();
@@ -36,7 +37,11 @@ const conversationResponse = z.object({
 
     last_message: z.string().nullable(),
 
-    last_message_at: z.string().nullable()
+    last_message_at: z.string().nullable(),
+    last_message_id: z.string().uuid().nullable(),
+    last_message_sequence: z.string().nullable(),
+    unreadCount: z.number().int().nonnegative(),
+    revision: z.string()
 
 });
 
@@ -54,8 +59,27 @@ const messageResponse = z.object({
 
     message: z.string(),
 
-    createdAt: z.string()
+    createdAt: z.string(),
+    sequence: z.string(),
+    deliveredAt: z.string().nullable(),
+    readAt: z.string().nullable(),
+    status: z.enum(["SENT", "DELIVERED", "READ"])
 
+});
+
+registerRoute(router, {
+    method: "get",
+    basePath: "/api/v1/chat",
+    path: "/conversations/unread-count",
+    tag: "Chat",
+    summary: "Get total unread incoming messages",
+    auth: true,
+    response: z.object({
+        success: z.boolean(),
+        message: z.string(),
+        data: z.object({ unreadCount: z.number().int().nonnegative() })
+    }),
+    handler: chatController.getUnreadCount
 });
 
 registerRoute(router, {
@@ -120,6 +144,23 @@ registerRoute(router, {
     }),
 
     handler: chatController.getMessages
+});
+
+registerRoute(router, {
+    method: "post",
+    basePath: "/api/v1/chat",
+    path: "/conversations/:conversationId/read",
+    tag: "Chat",
+    summary: "Read incoming messages through the specified incoming message",
+    auth: true,
+    params: conversationIdSchema,
+    body: readBodySchema,
+    response: z.object({
+        success: z.boolean(),
+        message: z.string(),
+        data: z.object({ message: messageResponse, conversation: conversationResponse })
+    }),
+    handler: chatController.readConversation
 });
 
 export default router;

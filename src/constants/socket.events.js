@@ -20,6 +20,11 @@ export const SOCKET_EVENTS = Object.freeze({
         RECEIVE: "message:receive",
         DELIVERED: "message:delivered",
         SEEN: "message:seen",
+        READ: "message:read",
+        STATUS: "message:status",
+        CONVERSATION_READ: "conversation:read",
+        UPDATED: "conversation:updated",
+        UNREAD: "conversation:unread",
         TYPING: "message:typing"
     },
 

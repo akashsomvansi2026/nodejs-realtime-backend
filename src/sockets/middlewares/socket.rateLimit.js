@@ -1,3 +1,5 @@
+import { socketFailure } from "../utils/socketResponse.js";
+
 export const registerSocketRateLimit = (socket) => {
 
     const WINDOW_MS = 10000;
@@ -19,6 +21,11 @@ export const registerSocketRateLimit = (socket) => {
         eventCount++;
 
         if (eventCount > MAX_EVENTS) {
+
+            const callback = packet.at(-1);
+            if (typeof callback === "function") {
+                callback(socketFailure("Too many socket events", "RATE_LIMITED"));
+            }
 
             return next(
                 new Error("Too many socket events")

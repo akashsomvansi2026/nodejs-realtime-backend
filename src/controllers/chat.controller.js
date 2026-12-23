@@ -1,3 +1,5 @@
+import { getIO } from "../sockets/index.js";
+import { emitReceipts } from "../sockets/emitters/chat.emitter.js";
 import * as chatService
     from "../services/chat.service.js";
 
@@ -70,3 +72,21 @@ export const getMessages = asyncHandler(
         });
     }
 );
+
+export const getUnreadCount = asyncHandler(async (req, res) => {
+    const data = await chatService.getUnreadCount(req.user.id);
+    res.status(200).json({ success: true, message: "Unread count fetched", data });
+});
+
+export const readConversation = asyncHandler(async (req, res) => {
+    const result = await chatService.acknowledgeReceipt(req.user.id, {
+        ...req.validated.params,
+        ...req.validated.body
+    }, "conversation");
+    emitReceipts(getIO(), result);
+    res.status(200).json({
+        success: true,
+        message: "Receipt saved",
+        data: { message: result.message, conversation: result.conversation }
+    });
+});

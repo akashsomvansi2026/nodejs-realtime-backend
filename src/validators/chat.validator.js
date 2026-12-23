@@ -39,3 +39,9 @@ export const paginationSchema = z.object({
         .default(20)
 
 });
+export const receiptSchema = z.object({
+    conversationId: z.string().uuid(),
+    messageId: z.string().uuid()
+}).strict();
+
+export const readBodySchema = receiptSchema.pick({ messageId: true });
