@@ -15,6 +15,7 @@ import {
 import {
     contactsMigration
 } from "./migrations/003_contacts.js";
+import { messageReceiptsMigration } from "./migrations/004_message_receipts.js";
 
 import {
     seedAdmin
@@ -23,7 +24,8 @@ import {
 const migrations = [
     authMigration,
     chatMigration,
-    contactsMigration
+    contactsMigration,
+    messageReceiptsMigration
 ];
 
 export const initializeDatabase = async () => {
