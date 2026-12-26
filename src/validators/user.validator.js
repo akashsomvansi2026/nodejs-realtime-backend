@@ -47,3 +47,9 @@ export const userIdSchema = z.object({
             "Invalid user ID"
         )
 });
+
+export const updateUserStatusSchema = z.object({
+
+    isActive: z.boolean()
+
+}).strict();

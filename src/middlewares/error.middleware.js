@@ -61,11 +61,21 @@ export const errorHandler = (
     }
 
     if (statusCode >= 500) {
-
-        console.error("Request failed", {
-            name: err.name,
-            code: err.code
-        });
+        if (process.env.NODE_ENV === "development") {
+            console.error("Request failed", {
+                method: req.method,
+                path: req.originalUrl,
+                name: err.name,
+                code: err.code,
+                message: err.message,
+                stack: err.stack
+            });
+        } else {
+            console.error("Request failed", {
+                name: err.name,
+                code: err.code
+            });
+        }
     }
 
     return res.status(statusCode).json({

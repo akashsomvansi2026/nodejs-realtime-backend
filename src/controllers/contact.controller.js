@@ -4,6 +4,17 @@ import * as service
 import {
     asyncHandler
 } from "../utils/asyncHandler.js";
+import {
+
+    getIO
+
+} from "../sockets/index.js";
+
+import {
+
+    emitEndedLocations
+
+} from "../sockets/emitters/location.emitter.js";
 
 // Add contact
 export const addContact = asyncHandler(
@@ -84,32 +95,62 @@ export const updateContact = asyncHandler(
 
 // Delete contact
 export const deleteContact = asyncHandler(
+
     async (req, res) => {
 
-        await service.deleteContact(
+        const result = await service.deleteContact(
+
             req.user.id,
+
             req.validated.params.id
+
         );
 
+
+        publishEndedLocations(
+
+            result.endedSessions
+
+        );
+
+
         res.status(200).json({
+
             success: true,
+
             message: "Contact removed successfully"
+
         });
     }
 );
 
 // Block user
 export const blockUser = asyncHandler(
+
     async (req, res) => {
 
-        await service.blockUser(
+        const result = await service.blockUser(
+
             req.user.id,
+
             req.validated.body.userId
+
         );
 
+
+        publishEndedLocations(
+
+            result.endedSessions
+
+        );
+
+
         res.status(200).json({
+
             success: true,
+
             message: "User blocked successfully"
+
         });
     }
 );
@@ -154,3 +195,29 @@ export const getBlockedUsers = asyncHandler(
         });
     }
 );
+const publishEndedLocations = (sessions = []) => {
+
+    if (!sessions.length) {
+
+        return;
+    }
+
+    try {
+
+        emitEndedLocations(
+
+            getIO(),
+
+            sessions
+
+        );
+
+    } catch {
+
+        console.error(
+
+            "Unable to broadcast location termination"
+
+        );
+    }
+};

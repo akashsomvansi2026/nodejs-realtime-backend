@@ -167,3 +167,35 @@ export const findActiveSession = async (
 
     return result.rows[0];
 };
+// Revoke all authentication sessions of a user
+export const revokeAllUserSessions = async (
+    userId,
+    client
+) => {
+
+    await client.query(
+
+        `UPDATE public.refresh_tokens
+
+         SET revoked_at = NOW()
+
+         WHERE user_id = $1
+         AND revoked_at IS NULL`,
+
+        [userId]
+    );
+
+
+    const result = await client.query(
+
+        `SELECT DISTINCT family_id
+         FROM public.refresh_tokens
+         WHERE user_id = $1`,
+
+        [userId]
+    );
+
+    return result.rows.map(
+        row => row.family_id
+    );
+};

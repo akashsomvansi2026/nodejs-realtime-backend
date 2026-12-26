@@ -168,27 +168,6 @@ export const updateContact = async (
     return result.rows[0] ?? null;
 };
 
-// Remove personal contact
-export const deleteContact = async (
-    ownerId,
-    contactId
-) => {
-
-    const result = await pool.query(
-
-        `DELETE FROM public.contacts
-
-         WHERE owner_id = $1
-         AND id = $2
-
-         RETURNING id`,
-
-        [ownerId, contactId]
-    );
-
-    return result.rows[0] ?? null;
-};
-
 // Serialize message authorization and block changes
 export const lockChatPair = async (
     firstUserId,
@@ -358,4 +337,88 @@ export const getBlockedUsers = async (
     );
 
     return result.rows;
+};
+// ============================================
+// GET RAW CONTACT LINK FOR REVOCATION CHECK
+// ============================================
+
+export const findContactLink = async (
+
+    ownerId,
+
+    contactId,
+
+    db = pool
+
+) => {
+
+    const result = await db.query(
+
+        `
+        SELECT
+
+            id,
+
+            owner_id,
+
+            contact_user_id
+
+        FROM public.contacts
+
+        WHERE owner_id = $1
+
+        AND id = $2
+        `,
+
+        [
+
+            ownerId,
+
+            contactId
+
+        ]
+    );
+
+    return result.rows[0] ?? null;
+};
+// ============================================
+// DELETE CONTACT USING DATABASE TRANSACTION
+// ============================================
+
+export const deleteContact = async (
+
+    ownerId,
+
+    contactId,
+
+    db = pool
+
+) => {
+
+    const result = await db.query(
+
+        `
+        DELETE FROM public.contacts
+
+        WHERE owner_id = $1
+
+        AND id = $2
+
+        RETURNING
+
+            id,
+
+            contact_user_id
+        `,
+
+        [
+
+            ownerId,
+
+            contactId
+
+        ]
+    );
+
+    return result.rows[0] ?? null;
 };
