@@ -20,12 +20,16 @@ import { messageReceiptsMigration } from "./migrations/004_message_receipts.js";
 import {
     seedAdmin
 } from "./seeders/admin.seeder.js";
+import {
+    liveLocationMigration
+} from "./migrations/005_live_location.js";
 
 const migrations = [
     authMigration,
     chatMigration,
     contactsMigration,
-    messageReceiptsMigration
+    messageReceiptsMigration,
+    liveLocationMigration
 ];
 
 export const initializeDatabase = async () => {

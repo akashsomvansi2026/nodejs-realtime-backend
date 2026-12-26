@@ -29,6 +29,7 @@ export const registerRoute = (router, config) => {
         roles = [],
         middleware = [],
         status = 200,
+        additionalResponses = {},
         handler
     } = config;
 
@@ -73,7 +74,7 @@ export const registerRoute = (router, config) => {
     ).replace(
         /:([a-zA-Z0-9_]+)/g,
         "{$1}"
-    );
+    ) || "/";
 
     const request = {};
 
@@ -156,6 +157,10 @@ export const registerRoute = (router, config) => {
 
         request,
 
-        responses
+        responses: {
+            ...responses,
+            ...additionalResponses
+        }
+
     });
 };

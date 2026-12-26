@@ -1,6 +1,8 @@
 import "dotenv/config";
 
-import { createServer } from "node:http";
+import {
+    createServer
+} from "node:http";
 
 import app from "./app.js";
 
@@ -17,109 +19,228 @@ import {
     initializeSocket
 } from "./sockets/index.js";
 
-const PORT = Number(process.env.PORT || 5000);
+import {
+    startLocationExpiryJob
+} from "./jobs/locationExpiry.job.js";
+
+
+const PORT = Number(
+    process.env.PORT || 5000
+);
+
 
 const httpServer = createServer(app);
 
+
 let io;
+
+let stopLocationJob = null;
+
 let shuttingDown = false;
+
+
+// ============================================
+// START SERVER
+// ============================================
 
 const startServer = async () => {
 
     try {
 
+        // Connect with PostgreSQL
         await connectDB();
 
+
+        // Execute database migrations
         await initializeDatabase();
 
-        io = initializeSocket(httpServer);
 
-        httpServer.once("error", async (error) => {
+        if (shuttingDown) {
 
-            console.error("Server error:", error.message);
+            return;
+        }
 
-            await pool.end();
 
-            process.exit(1);
+        // Initialize Socket.IO
+        io = initializeSocket(
+            httpServer
+        );
+
+
+        httpServer.once("error", error => {
+
+            console.error(
+
+                "Server error:",
+
+                error.message
+            );
+
+            void shutdown(1);
         });
 
-        httpServer.listen(PORT, "0.0.0.0", () => {
 
-            console.log(
-                `Server running on port ${PORT}`
-            );
+        // Start HTTP server
+        httpServer.listen(
 
-            console.log(
-                `REST API: http://localhost:${PORT}`
-            );
+            PORT,
 
-            console.log(
-                `Socket.IO: http://localhost:${PORT}`
-            );
+            "0.0.0.0",
 
-            if (process.env.SWAGGER_ENABLED === "true") {
+            () => {
+
+                if (shuttingDown) {
+
+                    return;
+                }
+
 
                 console.log(
-                    `Swagger: http://localhost:${PORT}/swagger`
+                    `Server running on port ${PORT}`
+                );
+
+                console.log(
+                    `REST API: http://localhost:${PORT}`
+                );
+
+                console.log(
+                    `Socket.IO: http://localhost:${PORT}`
+                );
+
+
+                if (
+                    process.env.SWAGGER_ENABLED === "true"
+                ) {
+
+                    console.log(
+                        `Swagger: http://localhost:${PORT}/swagger`
+                    );
+                }
+
+
+                // Start automatic location cleanup worker
+                stopLocationJob = startLocationExpiryJob(
+
+                    io,
+
+                    {
+                        intervalMs: 60000
+                    }
                 );
             }
-        });
+        );
 
     } catch (error) {
 
         console.error(
+
             "Server startup failed:",
+
             error.message
         );
 
-        await pool.end();
-
-        process.exit(1);
+        await shutdown(1);
     }
 };
 
-const shutdown = async () => {
 
-    if (shuttingDown) return;
+// ============================================
+// GRACEFUL SHUTDOWN
+// ============================================
+
+const shutdown = async (
+    exitCode = 0
+) => {
+
+    if (shuttingDown) {
+
+        return;
+    }
+
 
     shuttingDown = true;
 
-    console.log("Shutting down server...");
+
+    console.log(
+        "Shutting down server..."
+    );
+
 
     const timeout = setTimeout(() => {
+
+        console.error(
+            "Graceful shutdown timed out"
+        );
 
         process.exit(1);
 
     }, 10000);
 
+
     try {
 
+        // Stop background worker first
+        if (stopLocationJob) {
+
+            await stopLocationJob();
+        }
+
+
+        // Close Socket.IO and attached HTTP server
         if (io) {
 
             await new Promise(resolve => {
+
                 io.close(resolve);
             });
 
         } else if (httpServer.listening) {
 
             await new Promise(resolve => {
+
                 httpServer.close(resolve);
             });
         }
 
+
+        // Close database connections
         await pool.end();
+
 
         clearTimeout(timeout);
 
-        process.exit(0);
+
+        console.log(
+            "Server shutdown completed"
+        );
+
+
+        process.exit(exitCode);
 
     } catch {
+
+        clearTimeout(timeout);
 
         process.exit(1);
     }
 };
 
-process.on("SIGINT", shutdown);
-process.on("SIGTERM", shutdown);
 
+// ============================================
+// PROCESS SIGNALS
+// ============================================
+
+process.on("SIGINT", () => {
+
+    void shutdown();
+});
+
+
+process.on("SIGTERM", () => {
+
+    void shutdown();
+});
+
+
+// Start application
 startServer();

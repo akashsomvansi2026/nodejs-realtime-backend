@@ -10,8 +10,10 @@ import {
 import {
     createUserSchema,
     updateUserSchema,
-    userIdSchema
+    userIdSchema,
+    updateUserStatusSchema
 } from "../validators/user.validator.js";
+
 
 const router = Router();
 
@@ -23,7 +25,30 @@ const common = {
     auth: true,
     roles: ["admin"]
 };
+// Activate or deactivate user
+registerRoute(router, {
 
+    ...common,
+
+    method: "patch",
+
+    path: "/:id/status",
+
+    summary: "Activate or deactivate user account",
+
+    params: userIdSchema,
+
+    body: updateUserStatusSchema,
+
+    additionalResponses: {
+
+        404: {
+            description: "User not found"
+        }
+    },
+
+    handler: controller.updateUserStatus
+});
 // Create user
 registerRoute(router, {
 

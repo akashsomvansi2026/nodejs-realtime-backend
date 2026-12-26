@@ -6,6 +6,9 @@ import swaggerUi from "swagger-ui-express";
 import chatRoutes from "./routes/chat.routes.js";
 import { pool } from "./config/database.js";
 import contactRoutes from "./routes/contact.routes.js";
+import locationRoutes
+    from "./routes/location.routes.js";
+    
 import {
     generateSwagger
 } from "./config/swagger.config.js";
@@ -146,6 +149,9 @@ app.use("/api/v1/users", userRoutes);
 app.use("/api/v1/chat", chatRoutes);
 
 app.use("/api/v1/contacts", contactRoutes);
+
+app.use("/api/v1/locations", locationRoutes);
+
 app.use(notFound);
 
 app.use(errorHandler);
