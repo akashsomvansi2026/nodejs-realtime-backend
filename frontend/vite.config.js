@@ -4,8 +4,8 @@ import { defineConfig } from 'vite'
 const backendTarget = process.env.VITE_API_URL || 'http://localhost:5000'
 
 // https://vite.dev/config/
-export default defineConfig(({ command }) => ({
-  base: command === 'build' ? (process.env.VITE_BASE_PATH || '/web/') : '/',
+export default defineConfig({
+  base: '/',
   devtools: {
     apply: 'serve',
   },
@@ -25,4 +25,4 @@ export default defineConfig(({ command }) => ({
       },
     },
   },
-}))
+})

@@ -1,15 +1,16 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { AlertCircle, ArrowLeft, Loader2 } from 'lucide-react';
 import { BrandLogo } from '../components/ui/BrandLogo.jsx';
 import { Button } from '../components/ui/Button.jsx';
 import { Container } from '../components/ui/Container.jsx';
 import { ThemeToggle } from '../components/ui/ThemeToggle.jsx';
-import { registerUser } from '../services/authApi.js';
+import { useAuth } from '../core/auth/AuthContext.jsx';
 import '../features/landing/styles/landing.css';
 
 export function RegisterPage({ theme, onToggleTheme }) {
   const navigate = useNavigate();
+  const { isAuthenticated, register } = useAuth();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -17,13 +18,17 @@ export function RegisterPage({ theme, onToggleTheme }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
 
+  if (isAuthenticated) {
+    return <Navigate to="/chat" replace />;
+  }
+
   const handleSubmit = async (event) => {
     event.preventDefault();
     setErrorMessage('');
     setIsSubmitting(true);
 
     try {
-      await registerUser({ name, email, phone, password });
+      await register({ name, email, phone, password });
       navigate('/login', {
         replace: true,
         state: { registered: true, registeredEmail: email.trim().toLowerCase() },

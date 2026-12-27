@@ -1,4 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { AuthProvider } from './core/auth/AuthContext.jsx';
+import { ProtectedRoute } from './core/auth/ProtectedRoute.jsx';
 import { LandingPage } from './features/landing/pages/LandingPage.jsx';
 import { LoginPage } from './pages/LoginPage.jsx';
 import { RegisterPage } from './pages/RegisterPage.jsx';
@@ -15,30 +17,39 @@ function App() {
   const { theme, toggleTheme } = useTheme();
 
   return (
-    <BrowserRouter basename={routerBasename}>
-      <Routes>
-        <Route path="/" element={<LandingPage theme={theme} onToggleTheme={toggleTheme} />} />
-        <Route path="/login" element={<LoginPage theme={theme} onToggleTheme={toggleTheme} />} />
-        <Route
-          path="/register"
-          element={<RegisterPage theme={theme} onToggleTheme={toggleTheme} />}
-        />
-        <Route
-          path="/privacy"
-          element={<InfoPage pageKey="privacy" theme={theme} onToggleTheme={toggleTheme} />}
-        />
-        <Route
-          path="/terms"
-          element={<InfoPage pageKey="terms" theme={theme} onToggleTheme={toggleTheme} />}
-        />
-        <Route
-          path="/contact"
-          element={<InfoPage pageKey="contact" theme={theme} onToggleTheme={toggleTheme} />}
-        />
-        <Route path="/chat" element={<ChatPage theme={theme} onToggleTheme={toggleTheme} />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    </BrowserRouter>
+    <AuthProvider>
+      <BrowserRouter basename={routerBasename}>
+        <Routes>
+          <Route path="/" element={<LandingPage theme={theme} onToggleTheme={toggleTheme} />} />
+          <Route path="/login" element={<LoginPage theme={theme} onToggleTheme={toggleTheme} />} />
+          <Route
+            path="/register"
+            element={<RegisterPage theme={theme} onToggleTheme={toggleTheme} />}
+          />
+          <Route
+            path="/privacy"
+            element={<InfoPage pageKey="privacy" theme={theme} onToggleTheme={toggleTheme} />}
+          />
+          <Route
+            path="/terms"
+            element={<InfoPage pageKey="terms" theme={theme} onToggleTheme={toggleTheme} />}
+          />
+          <Route
+            path="/contact"
+            element={<InfoPage pageKey="contact" theme={theme} onToggleTheme={toggleTheme} />}
+          />
+          <Route
+            path="/chat"
+            element={
+              <ProtectedRoute>
+                <ChatPage theme={theme} onToggleTheme={toggleTheme} />
+              </ProtectedRoute>
+            }
+          />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
   );
 }
 

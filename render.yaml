@@ -3,12 +3,14 @@ services:
     name: nodejs-realtime-backend
     runtime: node
     plan: free
-    buildCommand: npm ci && npm --prefix frontend ci && npm run build:frontend
+    buildCommand: npm ci && npm ci --include=dev --prefix frontend && npm run build:frontend
     startCommand: npm start
     healthCheckPath: /api/v1/health
     envVars:
       - key: NODE_ENV
         value: production
+      - key: VITE_BASE_PATH
+        value: /
       - key: SWAGGER_ENABLED
         value: 'true'
       - key: DATABASE_URL
