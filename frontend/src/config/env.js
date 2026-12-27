@@ -1,4 +1,5 @@
 /**
+<<<<<<< HEAD
  * Centralized API, WebSocket, and platform configuration.
  * Never hardcode production URLs inside individual components.
  *
@@ -8,8 +9,22 @@
  * - Production (served at root `/` on the backend): defaults to same-origin
  *   (`window.location.origin`) unless `VITE_API_URL` is explicitly provided at build time.
  *   Never falls back to `localhost` in production builds.
+=======
+ * Centralized API and platform configuration.
+>>>>>>> 7411d39191e711f2807c6f386254261993402d25
  */
-const DEFAULT_LOCAL_API = 'http://localhost:5000';
+
+const isDevelopment = import.meta.env.DEV;
+
+const configuredApiUrl = import.meta.env.VITE_API_URL;
+
+const defaultApiUrl = isDevelopment
+    ? 'http://localhost:5000'
+    : window.location.origin;
+
+const apiBaseUrl = (
+    configuredApiUrl || defaultApiUrl
+).replace(/\/+$/, '');
 
 function resolveApiBaseUrl() {
   const configured = (import.meta.env.VITE_API_URL || '').trim().replace(/\/$/, '');
@@ -52,6 +67,7 @@ function resolveSocketBaseUrl() {
 }
 
 export const APP_CONFIG = Object.freeze({
+<<<<<<< HEAD
   appName: 'PulseLine',
   tagline: 'Stay Connected. Wherever Life Takes You.',
   apiBaseUrl: resolveApiBaseUrl(),
@@ -63,3 +79,30 @@ export const APP_CONFIG = Object.freeze({
     return `${this.apiBaseUrl}${this.swaggerPath}`;
   },
 });
+=======
+
+    appName: 'PulseLine',
+
+    tagline: 'Stay Connected. Wherever Life Takes You.',
+
+    isDevelopment,
+
+    isProduction: import.meta.env.PROD,
+
+    apiBaseUrl,
+
+    socketUrl: isDevelopment
+        ? window.location.origin
+        : apiBaseUrl,
+
+    githubUrl:
+        'https://github.com/akashsomvansi2026/nodejs-realtime-backend',
+
+    swaggerPath: '/swagger',
+
+    get swaggerUrl() {
+        return `${this.apiBaseUrl}${this.swaggerPath}`;
+    }
+
+});
+>>>>>>> 7411d39191e711f2807c6f386254261993402d25
