@@ -1,4 +1,3 @@
-@'
 /**
  * Centralized API, WebSocket and platform configuration.
  */
@@ -67,4 +66,3 @@ export const APP_CONFIG = Object.freeze({
     }
 
 });
-'@ | Set-Content -Path "frontend/src/config/env.js" -Encoding utf8

@@ -68,7 +68,7 @@ export function connectSocket() {
 
   socketInstance = io(APP_CONFIG.socketBaseUrl || undefined, {
     path: '/socket.io',
-    transports: ['websocket', 'polling'],
+    transports: ['polling', 'websocket'],
     autoConnect: true,
     reconnection: true,
     reconnectionAttempts: Infinity,
