@@ -1,85 +1,50 @@
 /**
-<<<<<<< HEAD
- * Centralized API, WebSocket, and platform configuration.
- * Never hardcode production URLs inside individual components.
- *
- * Resolution rules:
- * - Development (Vite dev server): REST uses relative `/api/...` and Socket.IO uses
- *   `window.location.origin` so Vite proxies handle `/api` and `/socket.io` without CORS.
- * - Production (served at root `/` on the backend): defaults to same-origin
- *   (`window.location.origin`) unless `VITE_API_URL` is explicitly provided at build time.
- *   Never falls back to `localhost` in production builds.
-=======
- * Centralized API and platform configuration.
->>>>>>> 7411d39191e711f2807c6f386254261993402d25
+ * Centralized API, WebSocket and platform configuration.
  */
+
+const DEFAULT_LOCAL_API = 'http://localhost:5000';
 
 const isDevelopment = import.meta.env.DEV;
 
-const configuredApiUrl = import.meta.env.VITE_API_URL;
+const isProduction = import.meta.env.PROD;
 
-const defaultApiUrl = isDevelopment
-    ? 'http://localhost:5000'
-    : window.location.origin;
+const normalizeUrl = (url = '') => {
 
-const apiBaseUrl = (
-    configuredApiUrl || defaultApiUrl
-).replace(/\/+$/, '');
+    return url.trim().replace(/\/+$/, '');
+};
 
-function resolveApiBaseUrl() {
-  const configured = (import.meta.env.VITE_API_URL || '').trim().replace(/\/$/, '');
-  if (configured) {
-    return configured;
-  }
+const browserOrigin =
+    typeof window !== 'undefined'
+        ? normalizeUrl(window.location.origin)
+        : '';
 
-  if (import.meta.env.DEV) {
-    return DEFAULT_LOCAL_API;
-  }
+const configuredApiUrl = normalizeUrl(
+    import.meta.env.VITE_API_URL || ''
+);
 
-  if (typeof window !== 'undefined' && window.location?.origin) {
-    return window.location.origin.replace(/\/$/, '');
-  }
+const configuredSocketUrl = normalizeUrl(
+    import.meta.env.VITE_SOCKET_URL || ''
+);
 
-  return '';
-}
+// API base URL
+const apiBaseUrl = configuredApiUrl || (
 
-function resolveRequestBaseUrl() {
-  if (import.meta.env.DEV) {
-    return '';
-  }
-  return resolveApiBaseUrl();
-}
+    isDevelopment
+        ? DEFAULT_LOCAL_API
+        : browserOrigin
+);
 
-function resolveSocketBaseUrl() {
-  const configured = (import.meta.env.VITE_SOCKET_URL || import.meta.env.VITE_API_URL || '')
-    .trim()
-    .replace(/\/$/, '');
+// Development REST requests use Vite proxy
+const requestBaseUrl = isDevelopment
+    ? ''
+    : apiBaseUrl;
 
-  if (import.meta.env.DEV) {
-    return typeof window !== 'undefined' ? window.location.origin : DEFAULT_LOCAL_API;
-  }
-
-  if (configured) {
-    return configured;
-  }
-
-  return typeof window !== 'undefined' ? window.location.origin.replace(/\/$/, '') : '';
-}
+// Development Socket.IO uses Vite proxy
+const socketBaseUrl = isDevelopment
+    ? browserOrigin
+    : configuredSocketUrl || apiBaseUrl;
 
 export const APP_CONFIG = Object.freeze({
-<<<<<<< HEAD
-  appName: 'PulseLine',
-  tagline: 'Stay Connected. Wherever Life Takes You.',
-  apiBaseUrl: resolveApiBaseUrl(),
-  requestBaseUrl: resolveRequestBaseUrl(),
-  socketBaseUrl: resolveSocketBaseUrl(),
-  githubUrl: 'https://github.com/akashsomvansi2026/nodejs-realtime-backend',
-  swaggerPath: '/swagger',
-  get swaggerUrl() {
-    return `${this.apiBaseUrl}${this.swaggerPath}`;
-  },
-});
-=======
 
     appName: 'PulseLine',
 
@@ -87,13 +52,16 @@ export const APP_CONFIG = Object.freeze({
 
     isDevelopment,
 
-    isProduction: import.meta.env.PROD,
+    isProduction,
 
     apiBaseUrl,
 
-    socketUrl: isDevelopment
-        ? window.location.origin
-        : apiBaseUrl,
+    requestBaseUrl,
+
+    socketBaseUrl,
+
+    // Backward compatibility
+    socketUrl: socketBaseUrl,
 
     githubUrl:
         'https://github.com/akashsomvansi2026/nodejs-realtime-backend',
@@ -101,8 +69,8 @@ export const APP_CONFIG = Object.freeze({
     swaggerPath: '/swagger',
 
     get swaggerUrl() {
+
         return `${this.apiBaseUrl}${this.swaggerPath}`;
     }
 
 });
->>>>>>> 7411d39191e711f2807c6f386254261993402d25
