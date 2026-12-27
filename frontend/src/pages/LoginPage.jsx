@@ -1,16 +1,17 @@
 import { useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { AlertCircle, ArrowLeft, CheckCircle2, Loader2 } from 'lucide-react';
 import { BrandLogo } from '../components/ui/BrandLogo.jsx';
 import { Button } from '../components/ui/Button.jsx';
 import { Container } from '../components/ui/Container.jsx';
 import { ThemeToggle } from '../components/ui/ThemeToggle.jsx';
-import { loginUser } from '../services/authApi.js';
+import { useAuth } from '../core/auth/AuthContext.jsx';
 import '../features/landing/styles/landing.css';
 
 export function LoginPage({ theme, onToggleTheme }) {
   const navigate = useNavigate();
   const location = useLocation();
+  const { isAuthenticated, login, expiredNotice, clearExpiredNotice } = useAuth();
   const [email, setEmail] = useState(location.state?.registeredEmail || '');
   const [password, setPassword] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -18,14 +19,20 @@ export function LoginPage({ theme, onToggleTheme }) {
   const registeredNotice = location.state?.registered
     ? 'Account created successfully. Please sign in with your credentials.'
     : '';
+  const sessionNotice = location.state?.expiredNotice || expiredNotice || '';
+
+  if (isAuthenticated) {
+    return <Navigate to="/chat" replace />;
+  }
 
   const handleSubmit = async (event) => {
     event.preventDefault();
     setErrorMessage('');
+    clearExpiredNotice();
     setIsSubmitting(true);
 
     try {
-      await loginUser({ email, password });
+      await login({ email, password });
       navigate('/chat', { replace: true });
     } catch (error) {
       setErrorMessage(error.message || 'Unable to sign in. Please try again.');
@@ -63,6 +70,13 @@ export function LoginPage({ theme, onToggleTheme }) {
             <div className="auth-alert auth-alert--success" role="status">
               <CheckCircle2 size={16} aria-hidden="true" />
               <span>{registeredNotice}</span>
+            </div>
+          )}
+
+          {sessionNotice && !errorMessage && !registeredNotice && (
+            <div className="auth-alert auth-alert--error" role="alert">
+              <AlertCircle size={16} aria-hidden="true" />
+              <span>{sessionNotice}</span>
             </div>
           )}
 
