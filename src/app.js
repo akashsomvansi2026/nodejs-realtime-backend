@@ -1,5 +1,10 @@
 import "dotenv/config";
 
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+import cors from "cors";
 import express from "express";
 import helmet from "helmet";
 import swaggerUi from "swagger-ui-express";
@@ -35,6 +40,31 @@ import {
 const app = express();
 
 app.disable("x-powered-by");
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const frontendDistPath = path.resolve(__dirname, "../frontend/dist");
+
+const allowedCorsOrigins = (
+    process.env.CORS_ALLOWED_ORIGINS ||
+    process.env.SOCKET_ALLOWED_ORIGINS ||
+    ""
+)
+    .split(",")
+    .map(origin => origin.trim())
+    .filter(Boolean);
+
+const corsOptions = {
+    origin: (origin, callback) => {
+        if (!origin || allowedCorsOrigins.includes(origin)) {
+            return callback(null, true);
+        }
+        return callback(null, false);
+    },
+    methods: ["GET", "POST", "PATCH", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+    credentials: false
+};
 
 // Swagger
 if (process.env.SWAGGER_ENABLED === "true") {
@@ -88,6 +118,8 @@ if (process.env.SWAGGER_ENABLED === "true") {
 }
 
 app.use(helmet());
+
+app.use(cors(corsOptions));
 
 app.use("/api", apiLimiter);
 
@@ -151,6 +183,15 @@ app.use("/api/v1/chat", chatRoutes);
 app.use("/api/v1/contacts", contactRoutes);
 
 app.use("/api/v1/locations", locationRoutes);
+
+// Serve built React frontend at /web/ when dist exists
+if (fs.existsSync(frontendDistPath)) {
+    app.use("/web", express.static(frontendDistPath));
+
+    app.get(/^\/web(?:\/.*)?$/, (req, res) => {
+        res.sendFile(path.join(frontendDistPath, "index.html"));
+    });
+}
 
 app.use(notFound);
 
