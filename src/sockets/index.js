@@ -16,6 +16,10 @@ let io;
 
 export const initializeSocket = (httpServer) => {
 
+    if (io) {
+        return io;
+    }
+
     io = new Server(httpServer, socketConfig);
 
     io.use(socketAuth);

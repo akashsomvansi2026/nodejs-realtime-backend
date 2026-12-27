@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PulseLine — Real-Time Messaging &amp; Live Location Sharing</title>
+    <meta
+      name="description"
+      content="Stay connected with instant Socket.IO messaging, contact management, message receipts, unread sync, and user-controlled live location sharing across web and Flutter mobile."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="PulseLine — Stay Connected. Wherever Life Takes You." />
+    <meta
+      property="og:description"
+      content="Experience real-time conversations, seamless contact management, and live location sharing across all your devices."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="PulseLine — Real-Time Messaging &amp; Live Location Sharing" />
+    <meta
+      name="twitter:description"
+      content="Real-time conversations, contact management, and user-controlled live location sharing powered by Node.js, Socket.IO, and PostgreSQL."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('pulseline-theme');
+          var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
