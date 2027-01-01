@@ -1,5 +1,6 @@
-import { createHash, randomBytes, randomUUID } from "node:crypto";
+﻿import { createHash, createHmac, randomBytes, randomInt, randomUUID } from "node:crypto";
 import { pool } from "../config/database.js";
+import { authConfig } from "../config/auth.config.js";
 import { AppError } from "../utils/AppError.js";
 import { getIO } from "../sockets/index.js";
 import { SOCKET_ROOMS } from "../constants/socket.rooms.js";
@@ -7,6 +8,9 @@ import { log, errorFields } from "../utils/logger.js";
 
 const digest = (value) => createHash("sha256").update(value).digest("hex");
 const secret = () => randomBytes(32).toString("base64url");
+const pairingDigest = (code) => /^[0-9]{8}$/.test(code)
+  ? createHmac("sha256", authConfig.accessSecret).update(`device-pairing:${code}`).digest("hex")
+  : digest(code);
 const one = async (db, sql, args) => (await db.query(sql, args)).rows[0];
 
 async function transaction(run) {
@@ -81,26 +85,34 @@ export async function revokeDevice(user, id) {
 }
 
 export async function createPairing(user, id) {
-  const code = secret();
-  return transaction(async (db) => {
-    await owned(db, user, id, true);
-    const row = await one(
-      db,
-      `INSERT INTO device_pairings(device_id,code_hash,expires_at) VALUES($1,$2,NOW()+interval '10 minutes')
+  for (let attempt = 0; attempt < 8; attempt++) {
+    const code = randomInt(10000000, 100000000).toString();
+    try {
+      return await transaction(async (db) => {
+        await owned(db, user, id, true);
+        const codeHash = pairingDigest(code);
+        await db.query("DELETE FROM device_pairings WHERE code_hash=$1 AND expires_at<=NOW() AND device_id<>$2", [codeHash, id]);
+        const row = await one(
+          db,
+          `INSERT INTO device_pairings(device_id,code_hash,expires_at) VALUES($1,$2,NOW()+interval '10 minutes')
             ON CONFLICT(device_id) DO UPDATE SET code_hash=EXCLUDED.code_hash,expires_at=EXCLUDED.expires_at RETURNING expires_at`,
-      [id, digest(code)],
-    );
-    return { code, expiresAt: row.expires_at };
-  });
+          [id, codeHash],
+        );
+        return { code, expiresAt: row.expires_at };
+      });
+    } catch (error) {
+      if (error.code !== "23505") throw error;
+    }
+  }
+  throw new AppError("Unable to allocate pairing code. Try again.", 503);
 }
-
 export async function redeemPairing(code) {
   const credential = secret();
   return transaction(async (db) => {
     const pair = await one(
       db,
       "SELECT device_id FROM device_pairings WHERE code_hash=$1 AND expires_at>NOW()",
-      [digest(code)],
+      [pairingDigest(code)],
     );
     if (!pair) throw new AppError("Invalid or expired pairing code", 400);
     await db.query("SELECT id FROM tracked_devices WHERE id=$1 FOR UPDATE", [
@@ -109,7 +121,7 @@ export async function redeemPairing(code) {
     const used = await one(
       db,
       "DELETE FROM device_pairings WHERE device_id=$1 AND code_hash=$2 AND expires_at>NOW() RETURNING device_id",
-      [pair.device_id, digest(code)],
+      [pair.device_id, pairingDigest(code)],
     );
     if (!used) throw new AppError("Invalid or expired pairing code", 400);
     const device = await one(
@@ -310,3 +322,4 @@ export async function removePush(user, id) {
   );
   return { id };
 }
+

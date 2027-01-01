@@ -1,4 +1,4 @@
-import assert from "node:assert/strict";
+﻿import assert from "node:assert/strict";
 import { test } from "node:test";
 import { randomBytes, randomUUID } from "node:crypto";
 import { once } from "node:events";
@@ -117,6 +117,7 @@ test(
     await request(path + "/positions", "GET", undefined, outsider, 404);
     await request(path + "/pairing", "POST", undefined, outsider, 404);
     const { code } = await request(path + "/pairing", "POST");
+    assert.match(code, /^[0-9]{8}$/);
     const redeem = () =>
       fetch(origin + "/api/v1/devices/pair", {
         method: "POST",
@@ -205,3 +206,4 @@ test(
     );
   },
 );
+

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+﻿import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { publicRequest } from "../../core/api/apiClient.js";
 import "../family/family.css";
@@ -128,7 +128,7 @@ export function TrackerPage() {
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
                 autoComplete="off"
-                pattern="[A-Za-z0-9_-]{43}"
+                pattern="[0-9]{8}|[A-Za-z0-9_\-]{43}"
               />
             </label>
             <button className="kin-primary" disabled={busy}>
@@ -173,3 +173,4 @@ export function TrackerPage() {
     </main>
   );
 }
+
