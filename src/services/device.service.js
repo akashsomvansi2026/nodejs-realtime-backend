@@ -1,4 +1,4 @@
-﻿import { createHash, createHmac, randomBytes, randomInt, randomUUID } from "node:crypto";
+import { createHash, createHmac, randomBytes, randomInt, randomUUID } from "node:crypto";
 import { pool } from "../config/database.js";
 import { authConfig } from "../config/auth.config.js";
 import { AppError } from "../utils/AppError.js";
@@ -8,7 +8,7 @@ import { log, errorFields } from "../utils/logger.js";
 
 const digest = (value) => createHash("sha256").update(value).digest("hex");
 const secret = () => randomBytes(32).toString("base64url");
-const pairingDigest = (code) => /^[0-9]{8}$/.test(code)
+const pairingDigest = (code) => /^[0-9]{6,8}$/.test(code)
   ? createHmac("sha256", authConfig.accessSecret).update(`device-pairing:${code}`).digest("hex")
   : digest(code);
 const one = async (db, sql, args) => (await db.query(sql, args)).rows[0];
@@ -34,7 +34,7 @@ async function transaction(run) {
 }
 
 async function owned(db, user, id, lock = false) {
-  const device = await one(
+  return one(
     db,
     `SELECT id, owner_id, name, enabled, paired_at, created_at FROM tracked_devices WHERE id=$1 AND owner_id=$2 ${lock ? "FOR UPDATE" : ""}`,
     [id, user],
@@ -85,8 +85,8 @@ export async function revokeDevice(user, id) {
 }
 
 export async function createPairing(user, id) {
-  for (let attempt = 0; attempt < 8; attempt++) {
-    const code = randomInt(10000000, 100000000).toString();
+  for (let attempt = 0; attempt < 12; attempt++) {
+    const code = randomInt(0, 1000000).toString().padStart(6, "0");
     try {
       return await transaction(async (db) => {
         await owned(db, user, id, true);
@@ -108,7 +108,7 @@ export async function createPairing(user, id) {
 }
 export async function redeemPairing(code) {
   const credential = secret();
-  return transaction(async (db) => {
+  const paired = await transaction(async (db) => {
     const pair = await one(
       db,
       "SELECT device_id FROM device_pairings WHERE code_hash=$1 AND expires_at>NOW()",
@@ -124,13 +124,18 @@ export async function redeemPairing(code) {
       [pair.device_id, pairingDigest(code)],
     );
     if (!used) throw new AppError("Invalid or expired pairing code", 400);
-    const device = await one(
+    return one(
       db,
-      "UPDATE tracked_devices SET credential_hash=$2,paired_at=NOW(),enabled=true WHERE id=$1 RETURNING id,name",
+      "UPDATE tracked_devices SET credential_hash=$2,paired_at=NOW(),enabled=true WHERE id=$1 RETURNING id,owner_id,name,paired_at,enabled",
       [pair.device_id, digest(credential)],
     );
-    return { ...device, credential };
   });
+  try {
+    getIO().to(SOCKET_ROOMS.user(paired.owner_id)).emit("device:paired", { id: paired.id, name: paired.name, paired_at: paired.paired_at, enabled: paired.enabled });
+  } catch (error) {
+    log("error", "device_paired_socket_delivery_failed", errorFields(error));
+  }
+  return { id: paired.id, name: paired.name, credential };
 }
 
 export function distanceMeters(a, b) {
@@ -147,7 +152,7 @@ export function distanceMeters(a, b) {
 
 export async function recordPosition(id, credential, position) {
   const result = await transaction(async (db) => {
-    const device = await one(
+    return one(
       db,
       "SELECT id,owner_id FROM tracked_devices WHERE id=$1 AND credential_hash=$2 AND enabled AND EXISTS(SELECT 1 FROM users u WHERE u.id=tracked_devices.owner_id AND u.is_active) FOR UPDATE",
       [id, digest(credential)],

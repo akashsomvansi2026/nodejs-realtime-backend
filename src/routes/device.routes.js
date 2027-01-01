@@ -63,7 +63,7 @@ add(
   {
     auth: false,
     middleware: [pairingLimiter],
-    body: z.object({ code: z.string().regex(/^(?:[0-9]{8}|[A-Za-z0-9_-]{43})$/) }).strict(),
+    body: z.object({ code: z.string().regex(/^(?:[0-9]{6}|[0-9]{8}|[A-Za-z0-9_-]{43})$/) }).strict(),
   },
 );
 add(
