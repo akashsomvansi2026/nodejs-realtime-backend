@@ -9,6 +9,7 @@ import {
   LogOut,
   Heart,
   RefreshCw,
+  Smartphone,
 } from "lucide-react";
 import QRCode from "qrcode";
 import { apiRequest } from "../../core/api/apiClient.js";
@@ -239,6 +240,7 @@ export function FamilyPage({ theme, onToggleTheme }) {
           <NavLink to="/family">
             <Users /> My families
           </NavLink>
+          <NavLink to="/devices"><Smartphone/> Devices</NavLink>
           <NavLink to="/chat">
             <MessageCircle /> Messages {unread > 0 && <span>{unread}</span>}
           </NavLink>

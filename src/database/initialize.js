@@ -27,13 +27,16 @@ import {
 
 import { familyMigration } from "./migrations/006_family_circles.js";
 
+import { deviceMigration } from "./migrations/007_devices_tracking.js";
+
 const migrations = [
     authMigration,
     chatMigration,
     contactsMigration,
     messageReceiptsMigration,
     liveLocationMigration,
-    familyMigration
+    familyMigration,
+    deviceMigration
 ];
 
 export const initializeDatabase = async () => {

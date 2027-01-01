@@ -8,6 +8,7 @@ import cors from "cors";
 import express from "express";
 import helmet from "helmet";
 import swaggerUi from "swagger-ui-express";
+import deviceRoutes from "./routes/device.routes.js";
 import familyRoutes from "./routes/family.routes.js";
 import chatRoutes from "./routes/chat.routes.js";
 import { configureProxy } from "./config/proxy.config.js";
@@ -122,7 +123,11 @@ if (process.env.SWAGGER_ENABLED === "true") {
     );
 }
 
-app.use(helmet());
+app.use(helmet({ contentSecurityPolicy: { directives: {
+    "connect-src": ["'self'", "https://firebaseinstallations.googleapis.com", "https://fcmregistrations.googleapis.com", "https://fcm.googleapis.com"],
+    "img-src": ["'self'", "data:", "https://*.tile.openstreetmap.org"],
+    "worker-src": ["'self'"]
+} } }));
 
 app.use(cors(corsOptions));
 
@@ -145,7 +150,10 @@ registerRoute(app, {
     handler: readiness
 });
 
-app.use("/api", apiLimiter);
+app.use("/api", (req, res, next) => {
+    if (req.method === "POST" && /^\/v1\/devices\/[0-9a-f-]{36}\/positions\/?$/i.test(req.path)) return next();
+    return apiLimiter(req, res, next);
+});
 
 // API status endpoint (moved from / so React frontend serves at root)
 registerRoute(app, {
@@ -170,6 +178,7 @@ app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1/users", userRoutes);
 app.use("/api/v1/chat", chatRoutes);
 app.use("/api/v1/families", familyRoutes);
+app.use("/api/v1/devices", deviceRoutes);
 
 app.use("/api/v1/contacts", contactRoutes);
 

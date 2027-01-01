@@ -31,5 +31,7 @@ services:
         value: https://nodejs-realtime-backend.onrender.com
       - key: SOCKET_ALLOWED_ORIGINS
         value: https://nodejs-realtime-backend.onrender.com
+      - key: FCM_ENABLED
+        value: 'false'
       - key: ADMIN_SEED_ENABLED
         value: 'false'

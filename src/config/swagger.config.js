@@ -20,6 +20,10 @@ registry.registerComponent(
     }
 );
 
+registry.registerComponent("securitySchemes", "deviceBearer", {
+    type: "http", scheme: "bearer", description: "Scoped credential returned by device pairing"
+});
+
 export const generateSwagger = () => {
 
     const generator = new OpenApiGeneratorV3(

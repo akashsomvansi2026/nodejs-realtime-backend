@@ -26,6 +26,7 @@ export const registerRoute = (router, config) => {
         query,
         response,
         auth = false,
+        security,
         roles = [],
         middleware = [],
         status = 200,
@@ -151,9 +152,7 @@ export const registerRoute = (router, config) => {
 
         summary: summary || `${method.toUpperCase()} ${swaggerPath}`,
 
-        security: requiresAuth
-            ? [{ bearerAuth: [] }]
-            : [],
+        security: security ?? (requiresAuth ? [{ bearerAuth: [] }] : []),
 
         request,
 
