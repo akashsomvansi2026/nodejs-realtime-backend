@@ -1,4 +1,4 @@
-import { Router } from "express";
+﻿import { Router } from "express";
 import { z } from "zod";
 import { rateLimit } from "express-rate-limit";
 import { registerRoute } from "../utils/registerRoute.js";
@@ -63,7 +63,7 @@ add(
   {
     auth: false,
     middleware: [pairingLimiter],
-    body: z.object({ code: z.string().regex(/^[A-Za-z0-9_-]{43}$/) }).strict(),
+    body: z.object({ code: z.string().regex(/^(?:[0-9]{8}|[A-Za-z0-9_-]{43})$/) }).strict(),
   },
 );
 add(
@@ -198,3 +198,4 @@ add(
   { params: id },
 );
 export default router;
+
