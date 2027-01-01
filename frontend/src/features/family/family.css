@@ -1,0 +1,265 @@
+.kin-shell {
+  min-height: 100vh;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+}
+.kin-sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  background: var(--bg-surface);
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  border-right: 1px solid var(--border-subtle);
+}
+.kin-sidebar p,
+.kin-main p,
+.kin-main small {
+  color: var(--text-secondary);
+}
+.kin-sidebar nav {
+  display: grid;
+  gap: 8px;
+}
+.kin-sidebar nav a,
+.kin-sidebar button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px;
+  border-radius: 12px;
+}
+.kin-sidebar nav a.active {
+  background: var(--accent-emerald-soft);
+  color: var(--accent-emerald);
+  font-weight: 700;
+}
+.kin-sidebar nav svg {
+  width: 20px;
+}
+.kin-sidebar-bottom {
+  margin-top: auto;
+}
+.kin-main {
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.kin-header,
+.kin-toolbar,
+.kin-banner,
+.kin-member,
+.kin-actions,
+.kin-activity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.kin-header,
+.kin-activity {
+  justify-content: space-between;
+}
+.kin-header h1 {
+  font-size: clamp(26px, 4vw, 42px);
+  letter-spacing: -1px;
+  margin: 4px 0;
+}
+.kin-kicker {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+.kin-toolbar label {
+  flex: 1;
+}
+.kin-card {
+  padding: 24px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  box-shadow: var(--shadow-sm);
+}
+.kin-card h2 {
+  font-size: 20px;
+  margin: 0 0 12px;
+}
+.kin-card h3 {
+  margin: 20px 0 8px;
+}
+.kin-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.kin-grid svg {
+  color: var(--accent-emerald);
+  margin-bottom: 12px;
+}
+.kin-banner {
+  background: #047857;
+  color: #fff;
+  padding: 28px;
+  border-radius: 22px;
+}
+.kin-banner p {
+  color: #d1fae5;
+}
+.kin-banner a {
+  margin-left: auto;
+  color: white;
+  text-decoration: underline;
+}
+.kin-photo {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 14px;
+}
+.kin-member {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.kin-member-info {
+  flex: 1;
+  min-width: 170px;
+}
+.kin-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--accent-emerald-soft);
+  color: var(--accent-emerald);
+  font-weight: 700;
+}
+.kin-form,
+.kin-invite {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+.kin-main label {
+  display: grid;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.kin-main input,
+.kin-main select,
+.kin-main textarea {
+  background: var(--bg-page);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  padding: 10px;
+  min-height: 44px;
+  max-width: 100%;
+  font: inherit;
+}
+.kin-main button,
+.kin-sidebar button {
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  padding: 10px 14px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.kin-main button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+.kin-main .kin-primary {
+  background: #047857;
+  color: #fff;
+  border-color: #047857;
+}
+.kin-main .kin-danger,
+.kin-error {
+  color: var(--danger);
+}
+.kin-activity {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-subtle);
+  text-transform: capitalize;
+}
+.kin-activity time {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.kin-invite img {
+  width: 200px;
+  background: white;
+  padding: 8px;
+}
+@media (max-width: 760px) {
+  .kin-shell {
+    display: block;
+  }
+  .kin-sidebar {
+    position: static;
+    height: auto;
+    padding: 15px;
+    gap: 8px;
+  }
+  .kin-sidebar p {
+    display: none;
+  }
+  .kin-sidebar nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: space-around;
+    background: var(--bg-surface);
+    border-top: 1px solid var(--border-strong);
+  }
+  .kin-sidebar nav a {
+    flex-direction: column;
+    font-size: 12px;
+    gap: 4px;
+  }
+  .kin-sidebar-bottom {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    display: flex;
+  }
+  .kin-main {
+    padding: 20px 14px 100px;
+  }
+  .kin-grid {
+    grid-template-columns: 1fr;
+  }
+  .kin-card {
+    padding: 16px;
+  }
+  .kin-banner a {
+    margin-left: 0;
+  }
+}
+.kin-sidebar {
+  align-self: start;
+}
+.kin-sidebar-bottom {
+  display: flex;
+  gap: 8px;
+}

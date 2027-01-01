@@ -17,10 +17,7 @@ const allowedOrigins = (
 const isSameOriginRequest = (req, origin) => {
     try {
         const originUrl = new URL(origin);
-        const forwardedHost = String(req.headers["x-forwarded-host"] || "")
-            .split(",")[0]
-            .trim();
-        const requestHost = (forwardedHost || req.headers.host || "").trim();
+        const requestHost = String(req.headers.host || "").trim();
         return Boolean(requestHost) && originUrl.host === requestHost;
     } catch {
         return false;

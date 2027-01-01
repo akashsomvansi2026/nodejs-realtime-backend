@@ -94,7 +94,7 @@ export function SecuritySection() {
         <div className="security-note" role="note">
           <ShieldCheck size={18} aria-hidden="true" />
           <span>
-            <strong>Transparency note:</strong> PulseLine secures data in transit with
+            <strong>Transparency note:</strong> Kinora secures data in transit with
             authenticated API and WebSocket sessions and protects stored credentials with
             Argon2id. End-to-end message encryption is not currently implemented.
           </span>

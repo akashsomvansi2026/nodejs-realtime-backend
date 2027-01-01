@@ -11,7 +11,7 @@ export function ProtectedRoute({ children }) {
         to="/login"
         replace
         state={{
-          from: location.pathname,
+          from: location.pathname + location.hash,
           expiredNotice: expiredNotice || '',
         }}
       />

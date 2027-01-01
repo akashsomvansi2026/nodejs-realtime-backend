@@ -109,7 +109,7 @@ export function ChatWorkspacePage({ theme, onToggleTheme }) {
       {/* Left Navigation Rail */}
       <nav className="pl-rail" aria-label="Workspace navigation">
         <div className="pl-rail__top">
-          <Link to="/" className="pl-rail__brand" aria-label="PulseLine home" title="PulseLine home">
+          <Link to="/dashboard" className="pl-rail__brand" aria-label="Kinora dashboard" title="Kinora dashboard">
             <BrandLogo size={34} showText={false} />
           </Link>
 
@@ -240,8 +240,8 @@ export function ChatWorkspacePage({ theme, onToggleTheme }) {
                 <Loader2 size={14} className="spin" />
                 <span>
                   {workspace.socketStatus === 'reconnecting'
-                    ? 'Reconnecting to PulseLine…'
-                    : 'Connecting to PulseLine…'}
+                    ? 'Reconnecting to Kinora…'
+                    : 'Connecting to Kinora…'}
                 </span>
               </>
             )}
@@ -251,7 +251,7 @@ export function ChatWorkspacePage({ theme, onToggleTheme }) {
         {!hasOpenThread ? (
           <div className="pl-empty-chat">
             <BrandLogo size={46} showText={false} />
-            <h2>PulseLine Messaging</h2>
+            <h2>Kinora Messaging</h2>
             <p>
               Select a conversation or open your contacts to send encrypted-in-transit real-time
               messages and user-controlled live location updates.

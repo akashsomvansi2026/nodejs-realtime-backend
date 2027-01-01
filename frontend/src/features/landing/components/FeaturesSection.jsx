@@ -21,9 +21,9 @@ const FEATURES = [
   },
   {
     icon: Users,
-    title: 'Contact management',
+    title: 'Private family circles',
     description:
-      'Discover registered contacts, add mobile numbers, sync your list, and start conversations.',
+      'Create a private circle, invite loved ones with expiring codes, and manage membership.',
     accent: 'cyan',
   },
   {
@@ -76,7 +76,7 @@ export function FeaturesSection() {
       <Container>
         <div className="section__header">
           <span className="section__eyebrow">Platform Capabilities</span>
-          <h2 className="section__title">Everything built for real-time connection</h2>
+          <h2 className="section__title">Care for the people who matter</h2>
           <p className="section__subtitle">
             Every feature below is backed directly by our Node.js, Express, PostgreSQL, and
             Socket.IO API architecture.

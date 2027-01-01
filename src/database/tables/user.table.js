@@ -2,7 +2,7 @@ import { pool } from "../../config/database.js";
 
 export const createUsersTable = async (db = pool) => {
 
-    console.log("Creating users table...");
+
 
     await db.query(`
         CREATE TABLE IF NOT EXISTS public.users (
@@ -24,5 +24,5 @@ export const createUsersTable = async (db = pool) => {
         );
     `);
 
-    console.log("Users table created or already exists");
+
 };

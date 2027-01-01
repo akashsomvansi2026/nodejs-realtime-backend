@@ -13,9 +13,9 @@ const STEPS = [
   {
     step: '02',
     icon: UserPlus,
-    title: 'Add a contact',
+    title: 'Create or join a family',
     description:
-      'Add a friend or teammate using their mobile number to discover registered accounts.',
+      'Create a private circle or accept an invitation code from someone you trust.',
   },
   {
     step: '03',
@@ -39,9 +39,9 @@ export function HowItWorks() {
       <Container>
         <div className="section__header">
           <span className="section__eyebrow">How It Works</span>
-          <h2 className="section__title">From sign-up to real-time in four steps</h2>
+          <h2 className="section__title">Create your private family network</h2>
           <p className="section__subtitle">
-            Simple onboarding designed around verified contacts and immediate control.
+            Simple onboarding designed around private family circles and personal control.
           </p>
         </div>
 

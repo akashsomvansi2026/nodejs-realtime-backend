@@ -1,3 +1,4 @@
+import { log } from "../utils/logger.js";
 import { pool } from "../config/database.js";
 
 import {
@@ -24,21 +25,25 @@ import {
     liveLocationMigration
 } from "./migrations/005_live_location.js";
 
+import { familyMigration } from "./migrations/006_family_circles.js";
+
 const migrations = [
     authMigration,
     chatMigration,
     contactsMigration,
     messageReceiptsMigration,
-    liveLocationMigration
+    liveLocationMigration,
+    familyMigration
 ];
 
 export const initializeDatabase = async () => {
 
     const client = await pool.connect();
 
+    let discard = false;
     try {
 
-        console.log("Initializing database...");
+
 
         await client.query("BEGIN");
 
@@ -60,23 +65,11 @@ export const initializeDatabase = async () => {
             )
         `);
 
+        const applied = await client.query("SELECT version FROM public.schema_migrations");
+        const versions = new Set(applied.rows.map(row => row.version));
         for (const migration of migrations) {
 
-            const result = await client.query(
-                `SELECT version
-                 FROM public.schema_migrations
-                 WHERE version = $1`,
-                [migration.version]
-            );
-
-            if (result.rowCount > 0) {
-
-                console.log(
-                    `Migration already applied: ${migration.version}`
-                );
-
-                continue;
-            }
+            if (versions.has(migration.version)) continue;
 
             await migration.up(client);
 
@@ -87,32 +80,24 @@ export const initializeDatabase = async () => {
                 [migration.version]
             );
 
-            console.log(
-                `Migration executed: ${migration.version}`
-            );
+
         }
 
         await seedAdmin(client);
 
         await client.query("COMMIT");
 
-        console.log(
-            "Database initialization completed"
-        );
-
+        log("log", "database_initialized");
     } catch (error) {
-
-        await client.query("ROLLBACK");
-
-        console.error(
-            "Database initialization failed:",
-            error.message
-        );
-
+        try {
+            await client.query("ROLLBACK");
+        } catch {
+            discard = true;
+            throw error;
+        }
         throw error;
-
     } finally {
 
-        client.release();
+        client.release(discard);
     }
 };

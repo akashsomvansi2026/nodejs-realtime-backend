@@ -1,3 +1,4 @@
+import { log, errorFields } from "../utils/logger.js";
 import { AppError } from "../utils/AppError.js";
 
 export const errorHandler = (
@@ -61,23 +62,14 @@ export const errorHandler = (
     }
 
     if (statusCode >= 500) {
-        if (process.env.NODE_ENV === "development") {
-            console.error("Request failed", {
-                method: req.method,
-                path: req.originalUrl,
-                name: err.name,
-                code: err.code,
-                message: err.message,
-                stack: err.stack
-            });
-        } else {
-            console.error("Request failed", {
-                name: err.name,
-                code: err.code
-            });
-        }
+        log("error", "request_failed", {
+            requestId: req.id,
+            method: req.method,
+            route: req.route?.path,
+            statusCode,
+            ...errorFields(err)
+        });
     }
-
     return res.status(statusCode).json({
         success: false,
         message

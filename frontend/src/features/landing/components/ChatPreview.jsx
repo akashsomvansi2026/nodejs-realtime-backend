@@ -184,7 +184,7 @@ export function ChatPreview() {
           </div>
           <div className="preview-window__url">
             <Lock size={11} aria-hidden="true" />
-            pulseline.app/chat
+            Kinora / Messages
           </div>
           <span className="preview-window__tag">Demo Preview</span>
         </div>
@@ -349,7 +349,7 @@ export function ChatPreview() {
         <div className="floating-mobile__screen">
           <div className="floating-mobile__notch" />
           <div className="floating-mobile__header">
-            <span>PulseLine Mobile</span>
+            <span>Kinora Mobile</span>
             <span className="unread-badge">3</span>
           </div>
           {DEMO_CONVERSATIONS.slice(0, 3).map((chat) => (

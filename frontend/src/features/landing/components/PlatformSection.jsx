@@ -103,7 +103,7 @@ export function PlatformSection() {
             <div className="platform-phone__screen">
               <div className="platform-phone__pill" aria-hidden="true" />
               <div className="platform-phone__head">
-                <span>PulseLine · Flutter</span>
+                <span>Kinora · Flutter</span>
                 <Smartphone size={14} style={{ color: 'var(--accent-cyan)' }} aria-hidden="true" />
               </div>
 

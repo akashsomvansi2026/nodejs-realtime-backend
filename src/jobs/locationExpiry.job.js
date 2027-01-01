@@ -1,3 +1,4 @@
+import { log, errorFields } from "../utils/logger.js";
 import {
     expireLiveLocations
 } from "../services/location.service.js";
@@ -69,11 +70,8 @@ export const startLocationExpiryJob = (
                         endedSessions
                     );
 
-                } catch {
-
-                    console.error(
-                        "Location expiry socket notification failed"
-                    );
+                } catch (error) {
+                    log("error", "location_expiry_notification_failed", errorFields(error));
                 }
 
 
@@ -93,15 +91,7 @@ export const startLocationExpiryJob = (
 
         } catch (error) {
 
-            console.error(
-
-                "[LocationExpiry] Cleanup failed",
-
-                {
-                    name: error.name,
-                    code: error.code
-                }
-            );
+            log("error", "location_expiry_failed", errorFields(error));
         }
     };
 
