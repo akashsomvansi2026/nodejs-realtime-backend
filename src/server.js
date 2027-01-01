@@ -6,6 +6,7 @@ let httpServer;
 let pool;
 let io;
 let stopLocationJob;
+let stopDeviceNotificationJob;
 let markDraining;
 let metricsTimer;
 let shuttingDown = false;
@@ -24,7 +25,7 @@ async function shutdown(exitCode = 0) {
         const closeServer = io
             ? new Promise(resolve => io.close(resolve))
             : httpServer?.listening ? new Promise(resolve => httpServer.close(resolve)) : Promise.resolve();
-        await Promise.all([closeServer, stopLocationJob?.()]);
+        await Promise.all([closeServer, stopLocationJob?.(), stopDeviceNotificationJob?.()]);
         await pool?.end();
         log("log", "shutdown_completed", { exitCode });
     } catch (error) {
@@ -57,6 +58,7 @@ async function startServer() {
         const { initializeDatabase } = await import("./database/initialize.js");
         const { initializeSocket } = await import("./sockets/index.js");
         const { startLocationExpiryJob } = await import("./jobs/locationExpiry.job.js");
+        const { startDeviceNotificationJob } = await import("./jobs/deviceNotification.job.js");
         await initializeDatabase();
         if (shuttingDown) return;
         httpServer = createServer(app);
@@ -69,6 +71,7 @@ async function startServer() {
             if (shuttingDown) return;
             log("log", "server_listening", { port, trustProxy: app.get("trust proxy") });
             stopLocationJob = startLocationExpiryJob(io);
+            stopDeviceNotificationJob = startDeviceNotificationJob();
             metricsTimer = setInterval(() => {
                 const { rss, heapUsed, heapTotal, external } = process.memoryUsage();
                 log("log", "runtime_metrics", { rss, heapUsed, heapTotal, external, sockets: io.engine.clientsCount, poolTotal: pool.totalCount, poolIdle: pool.idleCount, poolWaiting: pool.waitingCount });

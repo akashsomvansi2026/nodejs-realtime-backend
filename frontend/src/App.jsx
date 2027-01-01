@@ -6,6 +6,8 @@ import { LoginPage } from './pages/LoginPage.jsx';
 import { RegisterPage } from './pages/RegisterPage.jsx';
 import { InfoPage } from './pages/InfoPage.jsx';
 import { FamilyPage } from './features/family/FamilyPage.jsx';
+import { DevicesPage } from "./features/devices/DevicesPage.jsx";
+import { TrackerPage } from "./features/devices/TrackerPage.jsx";
 import { ChatPage } from './pages/ChatPage.jsx';
 import { useTheme } from './hooks/useTheme.js';
 
@@ -48,6 +50,8 @@ function App() {
             }
           />
           {["/dashboard", "/family", "/onboarding"].map(path => <Route key={path} path={path} element={<ProtectedRoute><FamilyPage theme={theme} onToggleTheme={toggleTheme} /></ProtectedRoute>} />)}
+          <Route path="/devices" element={<ProtectedRoute><DevicesPage theme={theme} onToggleTheme={toggleTheme}/></ProtectedRoute>} />
+          <Route path="/tracker" element={<TrackerPage/>} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>
