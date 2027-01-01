@@ -22,8 +22,7 @@ export function Footer() {
           <div>
             <BrandLogo />
             <p className="footer__desc">
-              A modern real-time messaging and live location platform built with React,
-              Node.js, Socket.IO, PostgreSQL, and Flutter.
+              Kinora — Family Safety Network. Connect. Care. Protect.
             </p>
           </div>
 

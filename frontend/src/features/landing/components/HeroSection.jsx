@@ -2,7 +2,8 @@ import { ArrowRight, CheckCircle2, Sparkles } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Button } from '../../../components/ui/Button.jsx';
 import { Container } from '../../../components/ui/Container.jsx';
-import { ChatPreview } from './ChatPreview.jsx';
+import { Heart, ShieldCheck, Users, MessageCircle } from 'lucide-react';
+import { BrandLogo } from '../../../components/ui/BrandLogo.jsx';
 
 export function HeroSection() {
   return (
@@ -22,22 +23,21 @@ export function HeroSection() {
         >
           <span className="hero__badge">
             <span className="hero__badge-dot" aria-hidden="true" />
-            <span>Powered by Socket.IO, PostgreSQL &amp; JWT</span>
+            <span>Connect. Care. Protect.</span>
           </span>
 
           <h1 className="hero__title">
-            Stay Connected.{' '}
-            <span className="gradient-text">Wherever Life Takes You.</span>
+            Always close.{' '}
+            <span className="gradient-text">Always cared for.</span>
           </h1>
 
           <p className="hero__description">
-            Experience real-time conversations, seamless contact management, and live
-            location sharing across all your devices.
+            Keep your loved ones close with private family circles, secure invitations, messaging and voluntary location sharing. Apne, hamesha saath.
           </p>
 
           <div className="hero__actions">
             <Button to="/register" variant="primary" size="lg">
-              Get Started Free
+              Create your family
               <ArrowRight size={18} aria-hidden="true" />
             </Button>
             <Button href="#features" variant="secondary" size="lg">
@@ -49,7 +49,7 @@ export function HeroSection() {
           <div className="hero__meta">
             <span className="hero__meta-item">
               <CheckCircle2 size={15} aria-hidden="true" />
-              Instant Socket.IO delivery
+              Private family circles
             </span>
             <span className="hero__meta-item">
               <CheckCircle2 size={15} aria-hidden="true" />
@@ -57,7 +57,7 @@ export function HeroSection() {
             </span>
             <span className="hero__meta-item">
               <CheckCircle2 size={15} aria-hidden="true" />
-              Web &amp; Flutter mobile ready
+              Secure invitations
             </span>
           </div>
         </motion.div>
@@ -67,7 +67,18 @@ export function HeroSection() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
         >
-          <ChatPreview />
+          <div className="kin-landing-preview" aria-label="Illustrative family dashboard">
+            <div className="kin-preview-head"><BrandLogo size={32}/><span>Dashboard preview · Demo</span></div>
+            <div className="kin-preview-family"><Heart size={34}/><div><h2>The Sharma family</h2><p>Private family circle</p></div><ShieldCheck size={26}/></div>
+            <div className="kin-preview-stats"><div><Users size={20}/><strong>3</strong><span>Family members</span></div><div><MessageCircle size={20}/><strong>2</strong><span>Unread messages</span></div></div>
+            <h3>Your loved ones</h3>
+            {[
+              ['A','Anita','Owner'],
+              ['R','Raj','Member'],
+              ['M','Meera','Member'],
+            ].map(([initial,name,role])=><div className="kin-preview-member" key={name}><div>{initial}</div><span><strong>{name}</strong><small>{role} · Safety status unknown</small></span><ShieldCheck size={19}/></div>)}
+            <p className="kin-preview-note">Your family circle is private. Location sharing is always voluntary.</p>
+          </div>
         </motion.div>
       </Container>
     </section>

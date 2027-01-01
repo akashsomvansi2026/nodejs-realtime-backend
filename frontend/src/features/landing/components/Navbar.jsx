@@ -40,7 +40,7 @@ export function Navbar({ theme, onToggleTheme }) {
   return (
     <header className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
       <Container className="navbar__inner">
-        <a href="#home" className="navbar__brand" aria-label="PulseLine Home">
+        <a href="#home" className="navbar__brand" aria-label="Kinora Home">
           <BrandLogo />
         </a>
 

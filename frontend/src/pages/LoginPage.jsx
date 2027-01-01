@@ -11,6 +11,7 @@ import '../features/landing/styles/landing.css';
 export function LoginPage({ theme, onToggleTheme }) {
   const navigate = useNavigate();
   const location = useLocation();
+  const destination = location.state?.from?.startsWith('/onboarding#') ? location.state.from : '/dashboard';
   const { isAuthenticated, login, expiredNotice, clearExpiredNotice } = useAuth();
   const [email, setEmail] = useState(location.state?.registeredEmail || '');
   const [password, setPassword] = useState('');
@@ -22,7 +23,7 @@ export function LoginPage({ theme, onToggleTheme }) {
   const sessionNotice = location.state?.expiredNotice || expiredNotice || '';
 
   if (isAuthenticated) {
-    return <Navigate to="/chat" replace />;
+    return <Navigate to={destination} replace />;
   }
 
   const handleSubmit = async (event) => {
@@ -33,7 +34,7 @@ export function LoginPage({ theme, onToggleTheme }) {
 
     try {
       await login({ email, password });
-      navigate('/chat', { replace: true });
+      navigate(destination, { replace: true });
     } catch (error) {
       setErrorMessage(error.message || 'Unable to sign in. Please try again.');
     } finally {
@@ -45,7 +46,7 @@ export function LoginPage({ theme, onToggleTheme }) {
     <div className="subpage">
       <header className="navbar navbar--scrolled">
         <Container className="navbar__inner">
-          <Link to="/" className="navbar__brand" aria-label="Back to PulseLine home">
+          <Link to="/" className="navbar__brand" aria-label="Back to Kinora home">
             <BrandLogo />
           </Link>
           <div className="navbar__actions" style={{ display: 'flex' }}>
@@ -63,7 +64,7 @@ export function LoginPage({ theme, onToggleTheme }) {
           <BrandLogo size={38} />
           <h1 className="auth-card__title">Welcome back</h1>
           <p className="auth-card__subtitle">
-            Sign in to access your PulseLine conversations and contacts.
+            Sign in to your private family network.
           </p>
 
           {registeredNotice && !errorMessage && (
@@ -131,7 +132,7 @@ export function LoginPage({ theme, onToggleTheme }) {
           </form>
 
           <p className="auth-card__footer">
-            New to PulseLine? <Link to="/register">Create an account</Link>
+            New to Kinora? <Link to="/register" state={{ from: location.state?.from }}>Create an account</Link>
           </p>
         </div>
       </main>

@@ -2,10 +2,10 @@
 [data-theme='dark'] {
   color-scheme: dark;
 
-  --bg-page: #060b16;
-  --bg-surface: #0b1324;
-  --bg-surface-elevated: #111c33;
-  --bg-surface-muted: #0e182d;
+  --bg-page: #102A24;
+  --bg-surface: #15382E;
+  --bg-surface-elevated: #1B4639;
+  --bg-surface-muted: #173C31;
   --bg-glass: rgba(11, 19, 36, 0.78);
   --bg-glass-nav: rgba(6, 11, 22, 0.82);
 
@@ -17,10 +17,10 @@
   --accent-emerald: #10b981;
   --accent-emerald-soft: rgba(16, 185, 129, 0.14);
   --accent-emerald-border: rgba(16, 185, 129, 0.34);
-  --accent-cyan: #06b6d4;
+  --accent-cyan: #10B981;
   --accent-cyan-soft: rgba(6, 182, 212, 0.14);
   --accent-cyan-border: rgba(6, 182, 212, 0.34);
-  --accent-gradient: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+  --accent-gradient: linear-gradient(135deg, #10b981 0%, #10B981 100%);
   --accent-gradient-text: linear-gradient(120deg, #34d399 0%, #22d3ee 55%, #38bdf8 100%);
 
   --border-subtle: rgba(148, 163, 184, 0.12);
@@ -38,7 +38,7 @@
   --map-park: rgba(16, 185, 129, 0.14);
   --map-water: rgba(6, 182, 212, 0.16);
 
-  --danger: #f43f5e;
+  --danger: #DC2626;
   --danger-soft: rgba(244, 63, 94, 0.14);
 
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -60,7 +60,7 @@
 [data-theme='light'] {
   color-scheme: light;
 
-  --bg-page: #f6f9fc;
+  --bg-page: #F0FDF4;
   --bg-surface: #ffffff;
   --bg-surface-elevated: #ffffff;
   --bg-surface-muted: #edf2f7;
@@ -72,18 +72,18 @@
   --text-muted: #64748b;
   --text-inverse: #ffffff;
 
-  --accent-emerald: #059669;
+  --accent-emerald: #047857;
   --accent-emerald-soft: rgba(5, 150, 105, 0.1);
   --accent-emerald-border: rgba(5, 150, 105, 0.28);
-  --accent-cyan: #0891b2;
+  --accent-cyan: #10B981;
   --accent-cyan-soft: rgba(8, 145, 178, 0.1);
   --accent-cyan-border: rgba(8, 145, 178, 0.28);
-  --accent-gradient: linear-gradient(135deg, #059669 0%, #0891b2 100%);
-  --accent-gradient-text: linear-gradient(120deg, #059669 0%, #0891b2 65%, #0284c7 100%);
+  --accent-gradient: linear-gradient(135deg, #047857 0%, #10B981 100%);
+  --accent-gradient-text: linear-gradient(120deg, #047857 0%, #10B981 65%, #0284c7 100%);
 
   --border-subtle: rgba(15, 23, 42, 0.08);
   --border-strong: rgba(15, 23, 42, 0.16);
-  --ring-focus: #0891b2;
+  --ring-focus: #10B981;
 
   --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
   --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.08);
@@ -96,6 +96,6 @@
   --map-park: rgba(5, 150, 105, 0.16);
   --map-water: rgba(14, 165, 233, 0.2);
 
-  --danger: #e11d48;
+  --danger: #DC2626;
   --danger-soft: rgba(225, 29, 72, 0.1);
 }

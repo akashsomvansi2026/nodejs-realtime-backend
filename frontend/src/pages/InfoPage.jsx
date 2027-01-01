@@ -11,14 +11,14 @@ const PAGE_COPY = {
   privacy: {
     title: 'Privacy Policy',
     paragraphs: [
-      'This page is a placeholder for the official PulseLine Privacy Policy.',
+      'This page is a placeholder for the official Kinora Privacy Policy.',
       'Before public launch, replace this notice with legal documentation covering data collection, retention, contact discovery, and voluntary live location sharing controls.',
     ],
   },
   terms: {
     title: 'Terms of Service',
     paragraphs: [
-      'This page is a placeholder for the official PulseLine Terms of Service.',
+      'This page is a placeholder for the official Kinora Terms of Service.',
       'Before public launch, replace this notice with your reviewed terms governing acceptable use, account responsibilities, and service availability.',
     ],
   },
@@ -37,7 +37,7 @@ export function InfoPage({ pageKey, theme, onToggleTheme }) {
     <div className="subpage">
       <header className="navbar navbar--scrolled">
         <Container className="navbar__inner">
-          <Link to="/" className="navbar__brand" aria-label="Back to PulseLine home">
+          <Link to="/" className="navbar__brand" aria-label="Back to Kinora home">
             <BrandLogo />
           </Link>
           <div className="navbar__actions" style={{ display: 'flex' }}>

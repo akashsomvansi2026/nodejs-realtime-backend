@@ -31,7 +31,7 @@ export const generateSwagger = () => {
         openapi: "3.0.3",
 
         info: {
-            title: "Node.js Backend API",
+            title: "Kinora Family Safety Network API",
             version: "1.0.0",
             description:
                 "Automatically generated API documentation"

@@ -31,8 +31,11 @@ const socketBaseUrl = isDevelopment
   : configuredSocketUrl || apiBaseUrl;
 
 export const APP_CONFIG = Object.freeze({
-  appName: 'PulseLine',
-  tagline: 'Stay Connected. Wherever Life Takes You.',
+  appName: 'Kinora',
+  fullName: 'Kinora — Family Safety Network',
+  tagline: 'Always close. Always cared for.',
+  hindiTagline: 'Apne, hamesha saath.',
+  slogan: 'Connect. Care. Protect.',
   isDevelopment,
   isProduction,
   apiBaseUrl,

@@ -1,5 +1,5 @@
 /* =========================================================
-   PulseLine Landing Page Styles
+   Kinora Landing Page Styles
    Dark Navy + Emerald & Cyan Accents | Light & Dark Themes
    ========================================================= */
 
@@ -1954,3 +1954,10 @@
     padding: 28px 20px;
   }
 }
+
+.kin-landing-preview{padding:24px;border:1px solid var(--border-strong);border-radius:24px;background:var(--bg-surface);box-shadow:var(--shadow-lg);display:grid;gap:16px;text-align:left}
+.kin-preview-head,.kin-preview-family,.kin-preview-member{display:flex;align-items:center;gap:12px}
+.kin-preview-head{justify-content:space-between}.kin-preview-head>span:last-child{font-size:12px;color:var(--text-muted)}
+.kin-preview-family{background:#047857;color:white;padding:22px 18px;border-radius:18px}.kin-preview-family>div{flex:1}.kin-preview-family h2{font-size:22px;margin:0}.kin-preview-family p{color:#d1fae5;font-size:14px}
+.kin-preview-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.kin-preview-stats>div{padding:16px;background:var(--bg-surface-muted);border-radius:13px;display:grid;gap:4px}.kin-preview-stats svg,.kin-preview-member>svg{color:var(--accent-emerald)}.kin-preview-stats strong{font-size:25px}.kin-preview-stats span,.kin-preview-member small{color:var(--text-secondary);font-size:13px}
+.kin-landing-preview h3{font-size:16px}.kin-preview-member{padding:8px 0;border-bottom:1px solid var(--border-subtle)}.kin-preview-member>div{width:42px;height:42px;display:grid;place-items:center;background:var(--accent-emerald-soft);color:var(--accent-emerald);font-weight:700;border-radius:50%}.kin-preview-member>span{display:grid;flex:1}.kin-preview-note{font-size:13px;color:var(--text-secondary)}

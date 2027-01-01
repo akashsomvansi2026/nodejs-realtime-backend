@@ -5,6 +5,7 @@ import { LandingPage } from './features/landing/pages/LandingPage.jsx';
 import { LoginPage } from './pages/LoginPage.jsx';
 import { RegisterPage } from './pages/RegisterPage.jsx';
 import { InfoPage } from './pages/InfoPage.jsx';
+import { FamilyPage } from './features/family/FamilyPage.jsx';
 import { ChatPage } from './pages/ChatPage.jsx';
 import { useTheme } from './hooks/useTheme.js';
 
@@ -46,6 +47,7 @@ function App() {
               </ProtectedRoute>
             }
           />
+          {["/dashboard", "/family", "/onboarding"].map(path => <Route key={path} path={path} element={<ProtectedRoute><FamilyPage theme={theme} onToggleTheme={toggleTheme} /></ProtectedRoute>} />)}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>

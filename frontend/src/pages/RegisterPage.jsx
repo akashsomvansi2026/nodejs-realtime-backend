@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, Navigate, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useNavigate, useLocation } from 'react-router-dom';
 import { AlertCircle, ArrowLeft, Loader2 } from 'lucide-react';
 import { BrandLogo } from '../components/ui/BrandLogo.jsx';
 import { Button } from '../components/ui/Button.jsx';
@@ -10,6 +10,7 @@ import '../features/landing/styles/landing.css';
 
 export function RegisterPage({ theme, onToggleTheme }) {
   const navigate = useNavigate();
+  const location = useLocation();
   const { isAuthenticated, register } = useAuth();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -19,7 +20,7 @@ export function RegisterPage({ theme, onToggleTheme }) {
   const [errorMessage, setErrorMessage] = useState('');
 
   if (isAuthenticated) {
-    return <Navigate to="/chat" replace />;
+    return <Navigate to="/dashboard" replace />;
   }
 
   const handleSubmit = async (event) => {
@@ -31,7 +32,7 @@ export function RegisterPage({ theme, onToggleTheme }) {
       await register({ name, email, phone, password });
       navigate('/login', {
         replace: true,
-        state: { registered: true, registeredEmail: email.trim().toLowerCase() },
+        state: { from: location.state?.from, registered: true, registeredEmail: email.trim().toLowerCase() },
       });
     } catch (error) {
       setErrorMessage(error.message || 'Unable to create account. Please try again.');
@@ -44,7 +45,7 @@ export function RegisterPage({ theme, onToggleTheme }) {
     <div className="subpage">
       <header className="navbar navbar--scrolled">
         <Container className="navbar__inner">
-          <Link to="/" className="navbar__brand" aria-label="Back to PulseLine home">
+          <Link to="/" className="navbar__brand" aria-label="Back to Kinora home">
             <BrandLogo />
           </Link>
           <div className="navbar__actions" style={{ display: 'flex' }}>

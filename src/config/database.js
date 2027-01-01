@@ -1,5 +1,6 @@
 import "dotenv/config";
 import pg from "pg";
+import { log, errorFields } from "../utils/logger.js";
 
 const { Pool } = pg;
 
@@ -195,48 +196,18 @@ export const pool = new Pool({
 
     idleTimeoutMillis: 30000,
 
-    connectionTimeoutMillis: 30000
+    connectionTimeoutMillis: 10000,
+    // PgBouncer rejects unsupported startup parameters. Direct connections
+    // can enforce server-side cancellation as well as the client deadline.
+    ...(databaseConfig.connectionString && new URL(databaseConfig.connectionString).hostname.includes("-pooler")
+        ? {} : { statement_timeout: 15000, idle_in_transaction_session_timeout: 30000 }),
+    query_timeout: 20000,
+    keepAlive: true
 });
 
 
 // 7. Handle unexpected connection errors
 
-pool.on("error", (error) => {
-
-    console.error(
-        "Database pool error:",
-        error.message
-    );
+pool.on("error", error => {
+    log("error", "database_pool_error", errorFields(error));
 });
-
-
-// 8. Verify database connection
-
-export const connectDB = async () => {
-
-    const result = await pool.query(`
-        SELECT
-            current_database() AS database,
-            current_user AS username
-    `);
-
-    const databaseSource = {
-
-        development: "Local PostgreSQL",
-
-        production: "Neon PostgreSQL",
-
-        test: "Test PostgreSQL"
-
-    }[environment];
-
-    console.log(
-        `Environment: ${environment}`
-    );
-
-    console.log(
-        `${databaseSource} connected successfully`
-    );
-
-    console.table(result.rows);
-};

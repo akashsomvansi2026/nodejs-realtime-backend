@@ -15,7 +15,7 @@ export function CTASection() {
           transition={{ duration: 0.45 }}
         >
           <h2 className="cta-box__title">
-            Your Conversations. Your Connections. Your Control.
+            Your family. Your private circle.
           </h2>
           <p className="cta-box__subtitle">
             Create an account to start messaging with real-time delivery, unread sync, and
@@ -23,7 +23,7 @@ export function CTASection() {
           </p>
           <div className="cta-box__actions">
             <Button to="/register" variant="primary" size="lg">
-              Create Account
+              Create your family
               <ArrowRight size={18} aria-hidden="true" />
             </Button>
             <Button to="/login" variant="secondary" size="lg">

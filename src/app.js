@@ -8,8 +8,11 @@ import cors from "cors";
 import express from "express";
 import helmet from "helmet";
 import swaggerUi from "swagger-ui-express";
+import familyRoutes from "./routes/family.routes.js";
 import chatRoutes from "./routes/chat.routes.js";
-import { pool } from "./config/database.js";
+import { configureProxy } from "./config/proxy.config.js";
+import { requestContext } from "./utils/logger.js";
+import { liveness, readiness } from "./middlewares/health.middleware.js";
 import contactRoutes from "./routes/contact.routes.js";
 import locationRoutes
     from "./routes/location.routes.js";
@@ -38,6 +41,8 @@ import {
 } from "./middlewares/error.middleware.js";
 
 const app = express();
+configureProxy(app);
+app.use(requestContext);
 
 app.disable("x-powered-by");
 
@@ -121,11 +126,26 @@ app.use(helmet());
 
 app.use(cors(corsOptions));
 
-app.use("/api", apiLimiter);
+app.get("/health/live", liveness);
+app.get("/health/ready", readiness);
 
 app.use(express.json({
     limit: "100kb"
 }));
+
+// Health API
+registerRoute(app, {
+
+    method: "get",
+    basePath: "",
+    path: "/api/v1/health",
+    tag: "Health",
+    summary: "Database health check",
+
+    handler: readiness
+});
+
+app.use("/api", apiLimiter);
 
 // API status endpoint (moved from / so React frontend serves at root)
 registerRoute(app, {
@@ -145,40 +165,11 @@ registerRoute(app, {
     }
 });
 
-// Health API
-registerRoute(app, {
-
-    method: "get",
-    basePath: "",
-    path: "/api/v1/health",
-    tag: "Health",
-    summary: "Database health check",
-
-    handler: async (req, res) => {
-
-        try {
-
-            await pool.query("SELECT 1");
-
-            res.json({
-                success: true,
-                database: "Connected"
-            });
-
-        } catch {
-
-            res.status(503).json({
-                success: false,
-                message: "Database unavailable"
-            });
-        }
-    }
-});
-
 app.use("/api/v1/auth", authRoutes);
 
 app.use("/api/v1/users", userRoutes);
 app.use("/api/v1/chat", chatRoutes);
+app.use("/api/v1/families", familyRoutes);
 
 app.use("/api/v1/contacts", contactRoutes);
 

@@ -1,5 +1,5 @@
 /**
- * Centralized session storage manager for PulseLine Web.
+ * Centralized session storage manager for Kinora Web.
  *
  * Security note:
  * The existing Node.js backend returns JWT accessToken and refreshToken in JSON

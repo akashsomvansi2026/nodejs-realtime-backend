@@ -5,8 +5,10 @@ services:
     plan: free
     buildCommand: npm ci && npm ci --include=dev --prefix frontend && npm run build:frontend
     startCommand: npm start
-    healthCheckPath: /api/v1/health
+    healthCheckPath: /health/ready
     envVars:
+      - key: TRUST_PROXY_HOPS
+        value: '1'
       - key: NODE_ENV
         value: production
       - key: VITE_BASE_PATH

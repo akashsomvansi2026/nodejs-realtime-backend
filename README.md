@@ -1,6 +1,8 @@
-# PulseLine — Real-Time Messaging Backend & Web App
+# Kinora — Family Safety Network
 
-Single-repository full-stack messaging platform built with **Node.js (ES Modules)**, **Express 5**, **PostgreSQL / Neon**, **Socket.IO**, **JWT**, **Zod**, **Swagger/OpenAPI**, and **React + Vite** (with a companion Flutter mobile client).
+Always close. Always cared for. | Apne, hamesha saath. | Connect. Care. Protect.
+
+Single-repository full-stack family communication platform built with **Node.js (ES Modules)**, **Express 5**, **PostgreSQL / Neon**, **Socket.IO**, **JWT**, **Zod**, **Swagger/OpenAPI**, and **React + Vite** (with a companion Flutter mobile client).
 
 ## Local Development
 
@@ -34,9 +36,9 @@ Available scripts from the repository root:
 | `npm run dev` | Runs Express (`nodemon`) and React (`vite`) together with color-coded output |
 | `npm run dev:backend` | Runs only the backend API + Socket.IO server |
 | `npm run dev:frontend` | Runs only the Vite React dev server |
-| `npm run build:frontend` | Builds the React app for production under `/web/` |
+| `npm run build:frontend` | Builds the React app for production at the root URL |
 | `npm run lint:frontend` | Runs `oxlint` on `frontend/` |
-| `npm start` | Starts the production Node.js server (also serves `frontend/dist` at `/web/`) |
+| `npm start` | Starts the production Node.js server (also serves `frontend/dist` at the root URL) |
 | `npm test` | Runs all Node.js test suites |
 | `npm run test:contract` | Runs backend contract tests without requiring a live DB |
 
@@ -71,3 +73,7 @@ GitHub Actions (`.github/workflows/ci.yml`) runs:
 
 1. Backend contract tests (`npm run test:contract`)
 2. Frontend lint (`npm run lint`) and production build (`npm run build`)
+
+## Kinora family foundation
+
+See [Phase 1 architecture, APIs, tests and deployment notes](docs/PHASE_1.md).
